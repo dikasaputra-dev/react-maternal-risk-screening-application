@@ -11,6 +11,16 @@ export const patientQueryKeys = {
     return [...patientQueryKeys.lists(), params ?? {}] as const;
   },
 
+  globalSearch(query: string) {
+    return [
+      ...patientQueryKeys.lists(),
+      "global-search",
+      {
+        query,
+      },
+    ] as const;
+  },
+
   details() {
     return [...patientQueryKeys.all, "detail"] as const;
   },
@@ -21,6 +31,10 @@ export const patientQueryKeys = {
 
   workflow(patientId: string) {
     return [...patientQueryKeys.detail(patientId), "workflow"] as const;
+  },
+
+  screenings(patientId: string) {
+    return [...patientQueryKeys.detail(patientId), "screenings"] as const;
   },
 
   initialScreening(patientId: string) {
@@ -44,15 +58,5 @@ export const patientQueryKeys = {
 
   newbornOutcome(patientId: string) {
     return [...patientQueryKeys.detail(patientId), "newborn-outcome"] as const;
-  },
-
-  /**
-   * Legacy query key.
-   *
-   * Dipertahankan sementara karena halaman detail pasien lama masih
-   * menggunakannya. Akan dibersihkan setelah migrasi workflow selesai.
-   */
-  screenings(patientId: string) {
-    return [...patientQueryKeys.detail(patientId), "screenings"] as const;
   },
 };
