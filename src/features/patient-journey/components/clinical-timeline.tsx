@@ -7,9 +7,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ClinicalRecordProvenance } from "@/features/audit-trail/components/clinical-record-provenance";
 import { RiskBadge } from "@/features/clinical-risk/components/risk-badge";
-import { cn } from "@/lib/utils";
 import { formatDateTime } from "@/lib/date";
+import { cn } from "@/lib/utils";
 
 import { clinicalTimelineEventConfig } from "../constants/patient-journey-config";
 import type { ClinicalTimelineEvent } from "../types/patient-journey.type";
@@ -98,6 +99,16 @@ function TimelineEventCard({
             </p>
           )}
         </div>
+
+        <ClinicalRecordProvenance
+          compact
+          recordId={event.id}
+          recordType={eventConfig.label}
+          recordedAt={event.occurredAt}
+          recordedBy={event.recordedBy}
+          source="Clinical Timeline"
+          immutable
+        />
       </article>
     </li>
   );
@@ -111,7 +122,7 @@ export function ClinicalTimeline({ events }: ClinicalTimelineProps) {
 
         <CardDescription>
           Urutan aktivitas pelayanan pasien dari yang paling baru hingga paling
-          lama.
+          lama, lengkap dengan provenance setiap record.
         </CardDescription>
       </CardHeader>
 
