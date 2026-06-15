@@ -10,17 +10,11 @@ import {
 import { getAuthSession } from "@/features/auth/utils/auth-storage";
 import { hasPermission } from "@/features/auth/utils/permission";
 import { DashboardStatsSection } from "@/features/dashboard/components/dashboard-stats-section";
+import { HighRiskAttentionQueue } from "@/features/dashboard/components/high-risk-attention-queue";
+import { RecentClinicalActivity } from "@/features/dashboard/components/recent-clinical-activity";
 import { patientRoutes } from "@/features/patients/constants/patient-routes";
 
-export function DashboardPage() {
-  const session = getAuthSession();
-
-  const canViewAdminStats = hasPermission(session?.user, "view_admin_stats");
-
-  if (canViewAdminStats) {
-    return <DashboardStatsSection />;
-  }
-
+function NurseDashboardWelcome({ username }: { username: string }) {
   return (
     <Card>
       <CardHeader>
@@ -34,14 +28,12 @@ export function DashboardPage() {
 
       <CardContent>
         <div className="rounded-2xl border border-blue-200 bg-blue-50 p-6">
-          <p className="font-semibold text-blue-950">
-            {session?.user.username ?? "Tenaga Medis"}
-          </p>
+          <p className="font-semibold text-blue-950">{username}</p>
 
           <p className="mt-2 max-w-2xl text-sm leading-6 text-blue-800">
-            Anda dapat menambahkan pasien, melakukan skrining awal, mencatat
-            pemantauan persalinan, tindakan, serta luaran pasien. Data yang
-            telah disimpan tidak dapat diubah oleh nurse.
+            Gunakan antrean perhatian untuk menemukan pasien aktif dengan risiko
+            terbaru atau tahapan pelayanan yang perlu dilanjutkan. Data yang
+            sudah disimpan tidak dapat diubah oleh nurse.
           </p>
 
           <Link
@@ -53,5 +45,29 @@ export function DashboardPage() {
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+export function DashboardPage() {
+  const session = getAuthSession();
+
+  const canViewAdminStats = hasPermission(session?.user, "view_admin_stats");
+
+  const canViewPatients = hasPermission(session?.user, "view_patients");
+
+  const username = session?.user.username ?? "Tenaga Medis";
+
+  return (
+    <div className="space-y-6">
+      {canViewAdminStats ? (
+        <DashboardStatsSection />
+      ) : (
+        <NurseDashboardWelcome username={username} />
+      )}
+
+      <HighRiskAttentionQueue limit={6} enabled={canViewPatients} />
+
+      <RecentClinicalActivity limit={8} enabled={canViewPatients} />
+    </div>
   );
 }

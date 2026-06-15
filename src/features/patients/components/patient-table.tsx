@@ -11,6 +11,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { ClinicalAlertIndicators } from "@/features/clinical-alerts/components/clinical-alert-indicators";
+import { buildClinicalAttentionSummary } from "@/features/clinical-alerts/utils/clinical-alert";
 import { RiskBadge } from "@/features/clinical-risk/components/risk-badge";
 import { patientJourneyStatusConfig } from "@/features/patient-journey/constants/patient-journey-config";
 import {
@@ -31,9 +33,8 @@ import type { Patient } from "../types/patient.type";
 type PatientTableProps = {
   patients: PatientListItem[];
 
-  onEdit: (patient: Patient) => void;
-
-  onDelete: (patientId: string) => void;
+  onEdit?: (patient: Patient) => void;
+  onDelete?: (patientId: string) => void;
 
   canEdit?: boolean;
   canDelete?: boolean;
@@ -55,16 +56,27 @@ export function PatientTable({
     );
   }
 
+  const showEditButton = canEdit && typeof onEdit === "function";
+
+  const showDeleteButton = canDelete && typeof onDelete === "function";
+
   return (
     <Table>
       <TableHeader>
         <TableRow>
           <TableHead>Pasien</TableHead>
           <TableHead>Usia</TableHead>
+
           <TableHead>Risiko Terakhir</TableHead>
+
+          <TableHead>Indikator Perhatian</TableHead>
+
           <TableHead>Status Pelayanan</TableHead>
+
           <TableHead>Progress Dokumentasi</TableHead>
+
           <TableHead>Terakhir Diperbarui</TableHead>
+
           <TableHead className="text-right">Aksi</TableHead>
         </TableRow>
       </TableHeader>
@@ -73,6 +85,8 @@ export function PatientTable({
         {patients.map((patient) => {
           const journeyStatusConfig =
             patientJourneyStatusConfig[patient.journey.status];
+
+          const attention = buildClinicalAttentionSummary(patient);
 
           return (
             <TableRow key={patient.id}>
@@ -117,6 +131,14 @@ export function PatientTable({
               </TableCell>
 
               <TableCell>
+                <ClinicalAlertIndicators
+                  alerts={attention.alerts}
+                  maxVisible={2}
+                  compact
+                />
+              </TableCell>
+
+              <TableCell>
                 <Badge variant={journeyStatusConfig.badgeVariant}>
                   {journeyStatusConfig.label}
                 </Badge>
@@ -141,7 +163,7 @@ export function PatientTable({
                     Detail
                   </Link>
 
-                  {canEdit && (
+                  {showEditButton && (
                     <Button
                       type="button"
                       variant="ghost"
@@ -152,7 +174,7 @@ export function PatientTable({
                     </Button>
                   )}
 
-                  {canDelete && (
+                  {showDeleteButton && (
                     <Button
                       type="button"
                       variant="danger"

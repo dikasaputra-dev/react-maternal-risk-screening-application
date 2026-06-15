@@ -4,6 +4,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/layout/navbar";
 import { MobileSidebar, Sidebar } from "@/components/layout/sidebar";
 import { SkipLink } from "@/components/layout/skip-link";
+import { GlobalPatientSearch } from "@/features/patients/components/global-patient-search";
 
 type PageMeta = {
   title: string;
@@ -68,8 +69,8 @@ function getPatientWorkflowPageMeta(pathname: string): PageMeta | null {
   }
 
   return {
-    title: "Detail Pasien",
-    subtitle: "Identitas dan alur pelayanan pasien.",
+    title: "Ringkasan Perjalanan Pasien",
+    subtitle: "Ringkasan status, risiko, dan aktivitas klinis pasien.",
   };
 }
 
@@ -121,6 +122,12 @@ export function DashboardLayout() {
           subtitle={meta.subtitle}
           onOpenSidebar={() => setMobileSidebarOpenedPath(location.pathname)}
         />
+
+        <div className="border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
+          <div className="mx-auto max-w-4xl">
+            <GlobalPatientSearch />
+          </div>
+        </div>
 
         <div className="p-4 sm:p-6">
           <Outlet />

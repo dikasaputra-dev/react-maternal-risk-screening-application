@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { createLaborMonitoringEntry } from "@/api/labor-monitoring.api";
 import { env } from "@/config/env";
+import { dashboardQueryKeys } from "@/features/dashboard/constants/dashboard-query-keys";
 import { patientQueryKeys } from "@/features/patients/constants/patient-query-keys";
 
 import { createLaborMonitoringEntryMock } from "../api/labor-monitoring-mock-api";
@@ -40,6 +41,10 @@ export function useCreateLaborMonitoring() {
 
         queryClient.invalidateQueries({
           queryKey: patientQueryKeys.lists(),
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: dashboardQueryKeys.all,
         }),
       ]);
     },

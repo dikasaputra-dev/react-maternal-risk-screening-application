@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { createInitialScreening } from "@/api/initial-screening.api";
 import { env } from "@/config/env";
+import { dashboardQueryKeys } from "@/features/dashboard/constants/dashboard-query-keys";
 import { patientQueryKeys } from "@/features/patients/constants/patient-query-keys";
 
 import { createInitialScreeningMock } from "../api/initial-screening-mock-api";
@@ -40,6 +41,10 @@ export function useCreateInitialScreening() {
 
         queryClient.invalidateQueries({
           queryKey: patientQueryKeys.initialScreening(variables.patientId),
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: dashboardQueryKeys.all,
         }),
       ]);
     },

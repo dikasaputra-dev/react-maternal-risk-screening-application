@@ -22,10 +22,8 @@ type PatientTableSectionProps = {
   canDeletePatient?: boolean;
 
   onCreatePatient?: () => void;
-
-  onEditPatient: (patient: Patient) => void;
-
-  onDeletePatient: (patientId: string) => void;
+  onEditPatient?: (patient: Patient) => void;
+  onDeletePatient?: (patientId: string) => void;
 };
 
 export function PatientTableSection({
@@ -60,6 +58,15 @@ export function PatientTableSection({
     filters.pageSize,
   ].join("-");
 
+  const canShowCreateButton =
+    canCreatePatient && typeof onCreatePatient === "function";
+
+  const canShowEditButton =
+    canUpdatePatient && typeof onEditPatient === "function";
+
+  const canShowDeleteButton =
+    canDeletePatient && typeof onDeletePatient === "function";
+
   return (
     <Card>
       <CardHeader>
@@ -68,12 +75,12 @@ export function PatientTableSection({
             <CardTitle>Data Pasien</CardTitle>
 
             <CardDescription>
-              Cari pasien berdasarkan identitas, status perjalanan, dan kategori
-              risiko.
+              Cari pasien berdasarkan identitas, status perjalanan, kategori
+              risiko, dan indikator perhatian.
             </CardDescription>
           </div>
 
-          {canCreatePatient && onCreatePatient && (
+          {canShowCreateButton && (
             <Button type="button" onClick={onCreatePatient}>
               Tambah Pasien
             </Button>
@@ -91,7 +98,7 @@ export function PatientTableSection({
           />
 
           {patientsQuery.isLoading ? (
-            <TableSkeleton rows={filters.pageSize} columns={7} />
+            <TableSkeleton rows={filters.pageSize} columns={8} />
           ) : patientsQuery.isError ? (
             <ErrorState
               title="Gagal memuat pasien"
@@ -110,8 +117,8 @@ export function PatientTableSection({
             <>
               <PatientTable
                 patients={patientsQuery.data?.data ?? []}
-                canEdit={canUpdatePatient}
-                canDelete={canDeletePatient}
+                canEdit={canShowEditButton}
+                canDelete={canShowDeleteButton}
                 onEdit={onEditPatient}
                 onDelete={onDeletePatient}
               />
