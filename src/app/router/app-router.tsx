@@ -14,6 +14,7 @@ import { LoginPage } from "@/pages/login-page";
 import { NewbornOutcomePage } from "@/pages/newborn-outcome-page";
 import { PatientClinicalReportPage } from "@/pages/patient-clinical-report-page";
 import { PatientJourneyPage } from "@/pages/patient-journey-page";
+import { PatientRecordHistoryPage } from "@/pages/patient-record-history-page";
 import { PatientsPage } from "@/pages/patients-page";
 import { QuizPage } from "@/pages/quiz-page";
 import { QuizResultPage } from "@/pages/quiz-result-page";
@@ -35,6 +36,7 @@ export const appRouter = createBrowserRouter([
 
       {
         path: "/quiz/results/:token",
+
         element: <QuizResultPage />,
       },
     ],
@@ -71,21 +73,25 @@ export const appRouter = createBrowserRouter([
             children: [
               {
                 index: true,
+
                 element: <PatientJourneyPage />,
               },
 
               {
                 path: "screening",
+
                 element: <InitialScreeningPage />,
               },
 
               {
                 path: "monitoring",
+
                 element: <LaborMonitoringPage />,
               },
 
               {
                 path: "actions",
+
                 element: <ClinicalActionsPage />,
               },
 
@@ -99,6 +105,12 @@ export const appRouter = createBrowserRouter([
                 path: "newborn-outcome",
 
                 element: <NewbornOutcomePage />,
+              },
+
+              {
+                path: "history",
+
+                element: <PatientRecordHistoryPage />,
               },
             ],
           },

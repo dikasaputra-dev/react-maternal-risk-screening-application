@@ -8,6 +8,7 @@ export const patientRouteSegments = {
   clinicalActions: "actions",
   deliveryOutcome: "delivery-outcome",
   newbornOutcome: "newborn-outcome",
+  history: "history",
   report: "report",
 } as const;
 
@@ -61,6 +62,14 @@ export const patientRoutes = {
       "/patients",
       encodeRouteParameter(patientId),
       patientRouteSegments.newbornOutcome,
+    ].join("/");
+  },
+
+  history(patientId: string) {
+    return [
+      "/patients",
+      encodeRouteParameter(patientId),
+      patientRouteSegments.history,
     ].join("/");
   },
 

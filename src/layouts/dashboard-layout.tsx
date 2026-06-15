@@ -24,7 +24,7 @@ const staticPageMeta: Record<string, PageMeta> = {
 
   "/admin/audit-logs": {
     title: "Audit Logs",
-    subtitle: "Pantau aktivitas dan perubahan data sistem.",
+    subtitle: "Pantau immutable event history dan provenance record sistem.",
   },
 };
 
@@ -65,6 +65,13 @@ function getPatientWorkflowPageMeta(pathname: string): PageMeta | null {
     return {
       title: "Luaran Kelahiran Bayi",
       subtitle: "Pencatatan kondisi bayi setelah kelahiran.",
+    };
+  }
+
+  if (pathname.endsWith("/history")) {
+    return {
+      title: "Riwayat Record Pasien",
+      subtitle: "Audit trail dan provenance seluruh record pasien.",
     };
   }
 

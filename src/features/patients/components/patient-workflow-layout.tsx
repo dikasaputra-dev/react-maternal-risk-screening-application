@@ -80,6 +80,13 @@ export function PatientWorkflowLayout() {
           </Link>
 
           <Link
+            to={patientRoutes.history(patientId)}
+            className="inline-flex h-9 items-center justify-center rounded-xl border border-violet-300 bg-violet-50 px-3 text-sm font-medium text-violet-800 transition hover:bg-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+          >
+            Riwayat Record
+          </Link>
+
+          <Link
             to={patientRoutes.report(patientId)}
             className="inline-flex h-9 items-center justify-center rounded-xl border border-blue-300 bg-blue-50 px-3 text-sm font-medium text-blue-800 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
