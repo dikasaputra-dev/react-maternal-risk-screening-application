@@ -269,7 +269,7 @@ export function GlobalPatientSearch() {
               </p>
             </div>
           ) : (
-            <ul role="listbox" className="max-h-[28rem] overflow-y-auto">
+            <ul role="listbox" className="max-h-28rem overflow-y-auto">
               {patients.map((patient) => (
                 <PatientSearchResult
                   key={patient.id}
