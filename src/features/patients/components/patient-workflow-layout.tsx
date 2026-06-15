@@ -71,12 +71,21 @@ export function PatientWorkflowLayout() {
           ← Kembali ke Data Pasien
         </Link>
 
-        <Link
-          to={patientRoutes.journey(patientId)}
-          className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-        >
-          Ringkasan Perjalanan
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to={patientRoutes.journey(patientId)}
+            className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Ringkasan Perjalanan
+          </Link>
+
+          <Link
+            to={patientRoutes.report(patientId)}
+            className="inline-flex h-9 items-center justify-center rounded-xl border border-blue-300 bg-blue-50 px-3 text-sm font-medium text-blue-800 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Laporan Klinis
+          </Link>
+        </div>
       </div>
 
       <PatientProfileCard patient={patientQuery.data} />

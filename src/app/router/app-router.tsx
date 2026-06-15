@@ -12,6 +12,7 @@ import { InitialScreeningPage } from "@/pages/initial-screening-page";
 import { LaborMonitoringPage } from "@/pages/labor-monitoring-page";
 import { LoginPage } from "@/pages/login-page";
 import { NewbornOutcomePage } from "@/pages/newborn-outcome-page";
+import { PatientClinicalReportPage } from "@/pages/patient-clinical-report-page";
 import { PatientJourneyPage } from "@/pages/patient-journey-page";
 import { PatientsPage } from "@/pages/patients-page";
 import { QuizPage } from "@/pages/quiz-page";
@@ -64,6 +65,7 @@ export const appRouter = createBrowserRouter([
 
           {
             path: "/patients/:patientId",
+
             element: <PatientWorkflowLayout />,
 
             children: [
@@ -89,16 +91,24 @@ export const appRouter = createBrowserRouter([
 
               {
                 path: "delivery-outcome",
+
                 element: <DeliveryOutcomePage />,
               },
 
               {
                 path: "newborn-outcome",
+
                 element: <NewbornOutcomePage />,
               },
             ],
           },
         ],
+      },
+
+      {
+        path: "/patients/:patientId/report",
+
+        element: <PatientClinicalReportPage />,
       },
     ],
   },
