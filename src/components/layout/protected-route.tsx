@@ -1,31 +1,82 @@
-import { Navigate, Outlet } from "react-router-dom";
+import type { ReactNode } from "react";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 
-import type { Permission, UserRole } from "@/features/auth/types/auth.type";
-import { getAuthSession } from "@/features/auth/utils/auth-storage";
-import { hasAnyPermission, hasRole } from "@/features/auth/utils/permission";
+import { AccessDeniedState } from "@/features/auth/components/access-denied-state";
+import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
+import {
+  getUserRole,
+  hasEveryPermission,
+} from "@/features/auth/utils/permission";
+import { buildLoginUrl } from "@/features/auth/utils/auth-redirect";
 
 type ProtectedRouteProps = {
-  allowedRoles?: UserRole[];
-  requiredPermissions?: Permission[];
+  allowedRoles?: string[];
+
+  requiredPermissions?: string[];
+
+  children?: ReactNode;
 };
 
 export function ProtectedRoute({
-  allowedRoles,
-  requiredPermissions,
+  allowedRoles = [],
+  requiredPermissions = [],
+  children,
 }: ProtectedRouteProps) {
-  const session = getAuthSession();
-  const user = session?.user ?? null;
+  const location = useLocation();
 
-  if (!session || !user) {
-    return <Navigate to="/login" replace />;
+  const { session, status, expirationReason } = useAuthSession();
+
+  if (status === "restoring") {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex min-h-screen items-center justify-center bg-slate-100 p-6"
+      >
+        <div className="text-center">
+          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-blue-600" />
+
+          <p className="mt-4 text-sm font-medium text-slate-700">
+            Memulihkan sesi...
+          </p>
+
+          <span className="sr-only">
+            Sistem sedang memperbarui access token.
+          </span>
+        </div>
+      </div>
+    );
   }
 
-  if (allowedRoles && !hasRole(user, allowedRoles)) {
-    return <Navigate to="/dashboard" replace />;
+  if (status !== "authenticated" || !session) {
+    const loginUrl = buildLoginUrl({
+      pathname: location.pathname,
+
+      search: location.search,
+
+      hash: location.hash,
+
+      reason: expirationReason,
+    });
+
+    return <Navigate to={loginUrl} replace />;
   }
 
-  if (requiredPermissions && !hasAnyPermission(user, requiredPermissions)) {
-    return <Navigate to="/dashboard" replace />;
+  const role = getUserRole(session.user);
+
+  const hasAllowedRole =
+    allowedRoles.length === 0 || Boolean(role && allowedRoles.includes(role));
+
+  const hasRequiredPermissions =
+    requiredPermissions.length === 0 ||
+    hasEveryPermission(session.user, requiredPermissions);
+
+  if (!hasAllowedRole || !hasRequiredPermissions) {
+    return <AccessDeniedState />;
+  }
+
+  if (children) {
+    return children;
   }
 
   return <Outlet />;
