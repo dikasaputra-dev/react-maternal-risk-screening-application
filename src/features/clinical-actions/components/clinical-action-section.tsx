@@ -11,7 +11,6 @@ import {
 import { ErrorState } from "@/components/ui/error-state";
 import { Modal } from "@/components/ui/modal";
 import { TableSkeleton } from "@/components/ui/table-skeleton";
-import { useToast } from "@/components/ui/toast-context";
 import { getErrorMessage } from "@/lib/error";
 
 import { ClinicalActionForm } from "./clinical-action-form";
@@ -19,6 +18,7 @@ import { ClinicalActionTable } from "./clinical-action-table";
 import { useClinicalActions } from "../hooks/use-clinical-actions";
 import { useCreateClinicalAction } from "../hooks/use-clinical-action-mutations";
 import type { ClinicalActionFormValues } from "../types/clinical-action.type";
+import { useToast } from "@/components/ui/use-toast";
 
 type ClinicalActionSectionProps = {
   patientId: string;

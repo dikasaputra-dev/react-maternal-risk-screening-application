@@ -8,8 +8,8 @@ import { Input } from "@/components/ui/input";
 
 import type { QuizFormValues } from "@/features/quiz/types/quiz.type";
 import { getErrorMessage } from "@/lib/error";
-import { useToast } from "@/components/ui/toast-context";
 import { useSubmitQuiz } from "@/features/quiz/hooks/use-quiz";
+import { useToast } from "@/components/ui/use-toast";
 
 const initialForm: QuizFormValues = {
   maternalAge: 0,

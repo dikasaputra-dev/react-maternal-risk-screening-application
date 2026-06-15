@@ -2,7 +2,6 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 
 import { ErrorState } from "@/components/ui/error-state";
 import { TableSkeleton } from "@/components/ui/table-skeleton";
-import { useToast } from "@/components/ui/toast-context";
 import { getAuthSession } from "@/features/auth/utils/auth-storage";
 import { hasPermission } from "@/features/auth/utils/permission";
 import { InitialScreeningForm } from "@/features/initial-screening/components/initial-screening-form";
@@ -13,6 +12,7 @@ import { usePatient } from "@/features/patients/hooks/use-patient";
 import { usePatientWorkflow } from "@/features/patients/hooks/use-patient-workflow";
 import { calculateAgeFromDateOfBirth } from "@/lib/date";
 import { getErrorMessage } from "@/lib/error";
+import { useToast } from "@/components/ui/use-toast";
 
 export function InitialScreeningPage() {
   const { patientId } = useParams<{

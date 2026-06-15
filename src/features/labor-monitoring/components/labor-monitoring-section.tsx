@@ -11,7 +11,6 @@ import {
 import { ErrorState } from "@/components/ui/error-state";
 import { Modal } from "@/components/ui/modal";
 import { TableSkeleton } from "@/components/ui/table-skeleton";
-import { useToast } from "@/components/ui/toast-context";
 import { riskCategoryConfig } from "@/features/clinical-risk/constants/risk-config";
 import { getErrorMessage } from "@/lib/error";
 
@@ -20,6 +19,7 @@ import { LaborMonitoringTable } from "./labor-monitoring-table";
 import { useLaborMonitoring } from "../hooks/use-labor-monitoring";
 import { useCreateLaborMonitoring } from "../hooks/use-labor-monitoring-mutations";
 import type { LaborMonitoringFormValues } from "../types/labor-monitoring.type";
+import { useToast } from "@/components/ui/use-toast";
 
 type LaborMonitoringSectionProps = {
   patientId: string;
