@@ -5,7 +5,7 @@ import { RouterProvider } from "react-router-dom";
 import { AppProviders } from "@/app/providers/app-providers";
 import { appRouter } from "@/app/router/app-router";
 
-import "@/index.css";
+import "@/styles/globals.css";
 
 const rootElement = document.getElementById("root");
 
