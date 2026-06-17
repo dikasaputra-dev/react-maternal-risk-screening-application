@@ -11,11 +11,13 @@ import { DeliveryOutcomePage } from "@/pages/delivery-outcome-page";
 import { InitialScreeningPage } from "@/pages/initial-screening-page";
 import { LaborMonitoringPage } from "@/pages/labor-monitoring-page";
 import { LoginPage } from "@/pages/login-page";
+import { MonitoringPage } from "@/pages/monitoring-page";
 import { NewbornOutcomePage } from "@/pages/newborn-outcome-page";
 import { PatientClinicalReportPage } from "@/pages/patient-clinical-report-page";
 import { PatientJourneyPage } from "@/pages/patient-journey-page";
 import { PatientRecordHistoryPage } from "@/pages/patient-record-history-page";
 import { PatientsPage } from "@/pages/patients-page";
+import { ReportsPage } from "@/pages/reports-page";
 
 export const appRouter = createBrowserRouter([
   {
@@ -53,7 +55,18 @@ export const appRouter = createBrowserRouter([
           },
 
           {
+            path: "/monitoring",
+            element: <MonitoringPage />,
+          },
+
+          {
+            path: "/reports",
+            element: <ReportsPage />,
+          },
+
+          {
             path: "/patients/:patientId",
+
             element: <PatientWorkflowLayout />,
 
             children: [
@@ -79,11 +92,13 @@ export const appRouter = createBrowserRouter([
 
               {
                 path: "delivery-outcome",
+
                 element: <DeliveryOutcomePage />,
               },
 
               {
                 path: "newborn-outcome",
+
                 element: <NewbornOutcomePage />,
               },
 

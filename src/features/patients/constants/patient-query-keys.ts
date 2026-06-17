@@ -11,16 +11,6 @@ export const patientQueryKeys = {
     return [...patientQueryKeys.lists(), params ?? {}] as const;
   },
 
-  globalSearch(query: string) {
-    return [
-      ...patientQueryKeys.lists(),
-      "global-search",
-      {
-        query,
-      },
-    ] as const;
-  },
-
   details() {
     return [...patientQueryKeys.all, "detail"] as const;
   },

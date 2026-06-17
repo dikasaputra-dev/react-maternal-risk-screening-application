@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -6,7 +5,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ErrorState } from "@/components/ui/error-state";
+import { ApiErrorState } from "@/components/ui/api-error-state";
+import { Button } from "@/components/ui/button";
 import { TableSkeleton } from "@/components/ui/table-skeleton";
 
 import { PatientListFilters } from "./patient-list-filters";
@@ -18,54 +18,54 @@ import type { Patient } from "../types/patient.type";
 
 type PatientTableSectionProps = {
   canCreatePatient?: boolean;
+
+  onCreatePatient?: () => void;
+
+  /*
+   * Props lama tetap diterima sementara agar
+   * PatientsPage versi sebelumnya tidak error.
+   *
+   * Tombol edit dan delete tidak lagi
+   * ditampilkan di tabel.
+   */
   canUpdatePatient?: boolean;
   canDeletePatient?: boolean;
 
-  onCreatePatient?: () => void;
   onEditPatient?: (patient: Patient) => void;
+
   onDeletePatient?: (patientId: string) => void;
 };
 
 export function PatientTableSection({
   canCreatePatient = false,
-  canUpdatePatient = false,
-  canDeletePatient = false,
   onCreatePatient,
-  onEditPatient,
-  onDeletePatient,
 }: PatientTableSectionProps) {
-  const { filters, page, applyFilters, setPage, resetFilters } =
-    usePatientListSearchParams();
+  const {
+    filters,
+    page,
+    pageSize,
+    hasActiveFilters,
+
+    applySearch,
+    setRiskCategory,
+    setPage,
+    resetFilters,
+  } = usePatientListSearchParams();
 
   const patientsQuery = usePatients({
     search: filters.search || undefined,
 
-    page,
-
-    pageSize: filters.pageSize,
-
-    journeyStatus:
-      filters.journeyStatus === "all" ? undefined : filters.journeyStatus,
-
     riskCategory:
       filters.riskCategory === "all" ? undefined : filters.riskCategory,
+
+    page,
+    pageSize,
   });
 
-  const formKey = [
-    filters.search,
-    filters.journeyStatus,
-    filters.riskCategory,
-    filters.pageSize,
-  ].join("-");
+  const formKey = [filters.search, filters.riskCategory].join("-");
 
   const canShowCreateButton =
     canCreatePatient && typeof onCreatePatient === "function";
-
-  const canShowEditButton =
-    canUpdatePatient && typeof onEditPatient === "function";
-
-  const canShowDeleteButton =
-    canDeletePatient && typeof onDeletePatient === "function";
 
   return (
     <Card>
@@ -75,8 +75,7 @@ export function PatientTableSection({
             <CardTitle>Data Pasien</CardTitle>
 
             <CardDescription>
-              Cari pasien berdasarkan identitas, status perjalanan, kategori
-              risiko, dan indikator perhatian.
+              Cari pasien dan buka detail perjalanan pelayanan.
             </CardDescription>
           </div>
 
@@ -89,38 +88,30 @@ export function PatientTableSection({
       </CardHeader>
 
       <CardContent>
-        <div className="space-y-6">
+        <div className="space-y-5">
           <PatientListFilters
             values={filters}
             formKey={formKey}
-            onApply={applyFilters}
+            hasActiveFilters={hasActiveFilters}
+            onSearch={applySearch}
+            onRiskCategoryChange={setRiskCategory}
             onReset={resetFilters}
           />
 
           {patientsQuery.isLoading ? (
-            <TableSkeleton rows={filters.pageSize} columns={8} />
+            <TableSkeleton rows={pageSize} columns={6} />
           ) : patientsQuery.isError ? (
-            <ErrorState
-              title="Gagal memuat pasien"
-              description="Terjadi kesalahan saat mengambil daftar pasien."
-              action={
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => patientsQuery.refetch()}
-                >
-                  Coba Lagi
-                </Button>
-              }
+            <ApiErrorState
+              error={patientsQuery.error}
+              onRetry={() => {
+                void patientsQuery.refetch();
+              }}
             />
           ) : (
             <>
               <PatientTable
                 patients={patientsQuery.data?.data ?? []}
-                canEdit={canShowEditButton}
-                canDelete={canShowDeleteButton}
-                onEdit={onEditPatient}
-                onDelete={onDeletePatient}
+                hasActiveFilters={hasActiveFilters}
               />
 
               {patientsQuery.data && (

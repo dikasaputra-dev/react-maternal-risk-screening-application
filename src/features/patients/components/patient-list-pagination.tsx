@@ -27,7 +27,11 @@ export function PatientListPagination({
   return (
     <div className="flex flex-col gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-slate-500">
-        Menampilkan {firstItem}–{lastItem} dari {count} pasien
+        Menampilkan{" "}
+        <span className="font-medium text-slate-700">
+          {firstItem}–{lastItem}
+        </span>{" "}
+        dari <span className="font-medium text-slate-700">{count}</span> pasien
       </p>
 
       <div className="flex items-center gap-2">
@@ -42,7 +46,7 @@ export function PatientListPagination({
         </Button>
 
         <span className="min-w-24 text-center text-sm font-medium text-slate-700">
-          Halaman {currentPage} dari {totalPages}
+          {currentPage} / {totalPages}
         </span>
 
         <Button

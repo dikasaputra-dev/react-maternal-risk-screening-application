@@ -1,53 +1,38 @@
 import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import type {
-  PatientListFilterValues,
-  PatientRiskFilter,
-  PatientStatusFilter,
-} from "../types/patient-list.type";
+export type PatientRiskFilter =
+  | "all"
+  | "low_risk"
+  | "moderate_risk"
+  | "high_risk";
 
-const patientStatusFilters: PatientStatusFilter[] = [
-  "all",
-  "not_started",
-  "active",
-  "completed",
-];
+export type PatientListFilterValues = {
+  search: string;
+  riskCategory: PatientRiskFilter;
+};
 
-const patientRiskFilters: PatientRiskFilter[] = [
+const supportedRiskFilters: PatientRiskFilter[] = [
   "all",
-  "unassessed",
   "low_risk",
   "moderate_risk",
   "high_risk",
 ];
 
-const supportedPageSizes = [5, 10, 20];
-
-function isPatientStatusFilter(
-  value: string | null,
-): value is PatientStatusFilter {
-  return patientStatusFilters.includes(value as PatientStatusFilter);
-}
+const DEFAULT_PAGE_SIZE = 10;
 
 function isPatientRiskFilter(value: string | null): value is PatientRiskFilter {
-  return patientRiskFilters.includes(value as PatientRiskFilter);
+  return supportedRiskFilters.includes(value as PatientRiskFilter);
 }
 
-function parsePositiveInteger(value: string | null, fallback: number) {
-  const parsedValue = Number(value);
+function parsePage(value: string | null) {
+  const page = Number(value);
 
-  if (!Number.isInteger(parsedValue) || parsedValue < 1) {
-    return fallback;
+  if (!Number.isInteger(page) || page < 1) {
+    return 1;
   }
 
-  return parsedValue;
-}
-
-function parsePageSize(value: string | null) {
-  const pageSize = parsePositiveInteger(value, 5);
-
-  return supportedPageSizes.includes(pageSize) ? pageSize : 5;
+  return page;
 }
 
 export function usePatientListSearchParams() {
@@ -55,37 +40,27 @@ export function usePatientListSearchParams() {
 
   const search = searchParams.get("search")?.trim() ?? "";
 
-  const journeyStatusParam = searchParams.get("journey_status");
+  const riskCategoryParameter = searchParams.get("risk_category");
 
-  const riskCategoryParam = searchParams.get("risk_category");
-
-  const journeyStatus = isPatientStatusFilter(journeyStatusParam)
-    ? journeyStatusParam
+  const riskCategory = isPatientRiskFilter(riskCategoryParameter)
+    ? riskCategoryParameter
     : "all";
 
-  const riskCategory = isPatientRiskFilter(riskCategoryParam)
-    ? riskCategoryParam
-    : "all";
+  const page = parsePage(searchParams.get("page"));
 
-  const page = parsePositiveInteger(searchParams.get("page"), 1);
-
-  const pageSize = parsePageSize(searchParams.get("page_size"));
-
-  const filters: PatientListFilterValues = useMemo(
+  const filters = useMemo<PatientListFilterValues>(
     () => ({
       search,
-      journeyStatus,
       riskCategory,
-      pageSize,
     }),
-    [search, journeyStatus, riskCategory, pageSize],
+    [search, riskCategory],
   );
 
-  const applyFilters = useCallback(
-    (values: PatientListFilterValues) => {
+  const applySearch = useCallback(
+    (nextSearch: string) => {
       const nextSearchParams = new URLSearchParams(searchParams);
 
-      const normalizedSearch = values.search.trim();
+      const normalizedSearch = nextSearch.trim();
 
       if (normalizedSearch) {
         nextSearchParams.set("search", normalizedSearch);
@@ -93,25 +68,24 @@ export function usePatientListSearchParams() {
         nextSearchParams.delete("search");
       }
 
-      if (values.journeyStatus !== "all") {
-        nextSearchParams.set("journey_status", values.journeyStatus);
-      } else {
-        nextSearchParams.delete("journey_status");
-      }
+      nextSearchParams.delete("page");
 
-      if (values.riskCategory !== "all") {
-        nextSearchParams.set("risk_category", values.riskCategory);
-      } else {
+      setSearchParams(nextSearchParams);
+    },
+    [searchParams, setSearchParams],
+  );
+
+  const setRiskCategory = useCallback(
+    (nextRiskCategory: PatientRiskFilter) => {
+      const nextSearchParams = new URLSearchParams(searchParams);
+
+      if (nextRiskCategory === "all") {
         nextSearchParams.delete("risk_category");
-      }
-
-      if (values.pageSize !== 5) {
-        nextSearchParams.set("page_size", String(values.pageSize));
       } else {
-        nextSearchParams.delete("page_size");
+        nextSearchParams.set("risk_category", nextRiskCategory);
       }
 
-      nextSearchParams.set("page", "1");
+      nextSearchParams.delete("page");
 
       setSearchParams(nextSearchParams);
     },
@@ -134,13 +108,27 @@ export function usePatientListSearchParams() {
   );
 
   const resetFilters = useCallback(() => {
-    setSearchParams({});
-  }, [setSearchParams]);
+    const nextSearchParams = new URLSearchParams(searchParams);
+
+    nextSearchParams.delete("search");
+
+    nextSearchParams.delete("risk_category");
+
+    nextSearchParams.delete("page");
+
+    setSearchParams(nextSearchParams);
+  }, [searchParams, setSearchParams]);
+
+  const hasActiveFilters = Boolean(search) || riskCategory !== "all";
 
   return {
     filters,
     page,
-    applyFilters,
+    pageSize: DEFAULT_PAGE_SIZE,
+    hasActiveFilters,
+
+    applySearch,
+    setRiskCategory,
     setPage,
     resetFilters,
   };
