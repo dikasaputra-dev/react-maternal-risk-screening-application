@@ -128,10 +128,9 @@ const navigationItems: SidebarNavigationItem[] = [
   },
 
   {
-    label: "Audit Logs",
-    to: "/admin/audit-logs",
-    adminOnly: true,
-    requiredPermission: "view_audit_logs",
+    label: "History",
+    to: "/history",
+    requiredPermission: "view_history",
 
     icon: (
       <svg
@@ -142,13 +141,9 @@ const navigationItems: SidebarNavigationItem[] = [
         strokeWidth="2"
         className="h-5 w-5"
       >
-        <path d="M9 3h6" />
-
-        <path d="M10 7h4" />
-
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-
-        <path d="m9 14 2 2 4-4" />
+        <path d="M3 12a9 9 0 1 0 3-6.7" />
+        <path d="M3 4v5h5" />
+        <path d="M12 7v5l3 2" />
       </svg>
     ),
   },
@@ -195,18 +190,18 @@ function SidebarContent({ activePath, onNavigate }: SidebarContentProps) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="border-b border-slate-200 px-5 py-5">
+      <div className="border-b border-slate-200 px-4 py-4">
         <NavLink
           to="/dashboard"
           className="flex items-center gap-3"
           onClick={onNavigate}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#23736C] text-sm font-bold text-white">
             MC
           </div>
 
           <div>
-            <p className="font-bold text-slate-950">MaternityCare</p>
+            <p className="font-semibold text-slate-950">MaternityCare</p>
 
             <p className="text-xs text-slate-500">Clinical Management</p>
           </div>
@@ -225,10 +220,10 @@ function SidebarContent({ activePath, onNavigate }: SidebarContentProps) {
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2",
+                "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#23736C] focus-visible:ring-offset-2",
                 isActive || activePath === item.to
-                  ? "bg-blue-50 text-blue-700"
+                  ? "bg-[#EFF8F7] text-[#23736C]"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-950",
               )
             }
@@ -241,9 +236,9 @@ function SidebarContent({ activePath, onNavigate }: SidebarContentProps) {
       </nav>
 
       <div className="border-t border-slate-200 p-3">
-        <div className="rounded-2xl bg-slate-50 p-3">
+        <div className="rounded-xl bg-slate-50 p-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EFF8F7] text-sm font-bold text-[#23736C]">
               {initial}
             </div>
 
@@ -267,7 +262,7 @@ function SidebarContent({ activePath, onNavigate }: SidebarContentProps) {
 
 export function Sidebar({ activePath }: SidebarProps) {
   return (
-    <aside className="hidden h-screen w-64 shrink-0 border-r border-slate-200 bg-white lg:sticky lg:top-0 lg:block">
+    <aside className="hidden h-screen w-60 shrink-0 border-r border-slate-200 bg-white lg:sticky lg:top-0 lg:block">
       <SidebarContent activePath={activePath} />
     </aside>
   );

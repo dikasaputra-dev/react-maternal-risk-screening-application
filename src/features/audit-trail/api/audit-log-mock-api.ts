@@ -249,6 +249,14 @@ function matchesFilters(log: AuditLog, params?: AuditLogListParams) {
     return false;
   }
 
+  if (params?.actorId && log.actor?.id !== params.actorId) {
+    return false;
+  }
+
+  if (params?.actorRole && log.actor?.role !== params.actorRole) {
+    return false;
+  }
+
   if (params?.action && log.action !== params.action) {
     return false;
   }
@@ -258,6 +266,16 @@ function matchesFilters(log: AuditLog, params?: AuditLogListParams) {
   }
 
   return true;
+}
+
+function sanitizeAuditLog(log: AuditLog): AuditLog {
+  return {
+    ...log,
+    objectId: null,
+    beforeData: null,
+    afterData: null,
+    ipAddress: null,
+  };
 }
 
 export async function getAuditLogsMock(
@@ -289,8 +307,12 @@ export async function getAuditLogsMock(
 
   const startIndex = (currentPage - 1) * pageSize;
 
+  const pageData = filteredLogs.slice(startIndex, startIndex + pageSize);
+
   return {
-    data: filteredLogs.slice(startIndex, startIndex + pageSize),
+    data: params?.includeTechnicalDetails
+      ? pageData
+      : pageData.map(sanitizeAuditLog),
 
     pagination: {
       count,

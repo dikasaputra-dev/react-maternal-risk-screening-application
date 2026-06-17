@@ -34,14 +34,14 @@ const toastClassNameMap: Record<ToastType, string> = {
 
   warning: "border-amber-200 bg-amber-50 text-amber-950",
 
-  info: "border-blue-200 bg-blue-50 text-blue-950",
+  info: "border-[#BFE3DF] bg-[#EFF8F7] text-[#174F49]",
 };
 
 const toastDescriptionClassNameMap: Record<ToastType, string> = {
   success: "text-emerald-800",
   error: "text-red-800",
   warning: "text-amber-800",
-  info: "text-blue-800",
+  info: "text-[#23736C]",
 };
 
 function createToastId() {
@@ -152,7 +152,7 @@ export function ToastProvider({ children }: ToastProviderProps) {
             key={toast.id}
             role={toast.type === "error" ? "alert" : "status"}
             className={[
-              "pointer-events-auto rounded-2xl border p-4 shadow-lg",
+              "pointer-events-auto rounded-xl border p-4 shadow-[0_8px_24px_rgba(15,23,42,0.12)]",
               "transition duration-200",
               toastClassNameMap[toast.type],
             ].join(" ")}

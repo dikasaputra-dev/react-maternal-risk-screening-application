@@ -19,4 +19,8 @@ export const auditLogQueryKeys = {
       params ?? {},
     ] as const;
   },
+
+  actor(actorId: string, params?: AuditLogListParams) {
+    return [...auditLogQueryKeys.all, "actor", actorId, params ?? {}] as const;
+  },
 };

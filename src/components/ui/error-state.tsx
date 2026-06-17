@@ -10,7 +10,7 @@ export function ErrorState({ title, description, action }: ErrorStateProps) {
   return (
     <div
       role="alert"
-      className="flex min-h-48 flex-col items-center justify-center rounded-2xl border border-red-200 bg-red-50 p-8 text-center"
+      className="flex min-h-48 flex-col items-center justify-center rounded-xl border border-red-200 bg-red-50 p-8 text-center"
     >
       <h3 className="text-base font-semibold text-red-900">{title}</h3>
 

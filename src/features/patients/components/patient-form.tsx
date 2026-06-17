@@ -104,72 +104,75 @@ export function PatientForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-      <Input
-        id="fullName"
-        label="Nama"
-        placeholder="Masukkan nama lengkap pasien"
-        autoComplete="name"
-        value={form.fullName}
-        error={getVisibleError("fullName")}
-        onChange={(event) => handleChange("fullName", event.target.value)}
-        onBlur={() => markFieldAsTouched("fullName")}
-      />
+    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Input
+          id="fullName"
+          label="Nama Lengkap"
+          placeholder="Masukkan nama lengkap pasien"
+          autoComplete="name"
+          value={form.fullName}
+          error={getVisibleError("fullName")}
+          onChange={(event) => handleChange("fullName", event.target.value)}
+          onBlur={() => markFieldAsTouched("fullName")}
+          containerClassName="md:col-span-2"
+        />
 
-      <Input
-        id="dateOfBirth"
-        label="Tanggal Lahir"
-        type="date"
-        max={getTodayDateInputValue()}
-        value={form.dateOfBirth}
-        error={getVisibleError("dateOfBirth")}
-        onChange={(event) => handleChange("dateOfBirth", event.target.value)}
-        onBlur={() => markFieldAsTouched("dateOfBirth")}
-      />
+        <Input
+          id="dateOfBirth"
+          label="Tanggal Lahir"
+          type="date"
+          max={getTodayDateInputValue()}
+          value={form.dateOfBirth}
+          error={getVisibleError("dateOfBirth")}
+          onChange={(event) => handleChange("dateOfBirth", event.target.value)}
+          onBlur={() => markFieldAsTouched("dateOfBirth")}
+        />
 
-      <Select
-        id="religion"
-        label="Agama"
-        placeholder="Pilih agama"
-        options={religionOptions}
-        value={form.religion}
-        error={getVisibleError("religion")}
-        onChange={(event) => handleChange("religion", event.target.value)}
-        onBlur={() => markFieldAsTouched("religion")}
-      />
+        <Select
+          id="religion"
+          label="Agama"
+          placeholder="Pilih agama"
+          options={religionOptions}
+          value={form.religion}
+          error={getVisibleError("religion")}
+          onChange={(event) => handleChange("religion", event.target.value)}
+          onBlur={() => markFieldAsTouched("religion")}
+        />
 
-      <Select
-        id="education"
-        label="Pendidikan"
-        placeholder="Pilih pendidikan terakhir"
-        options={educationOptions}
-        value={form.education}
-        error={getVisibleError("education")}
-        onChange={(event) => handleChange("education", event.target.value)}
-        onBlur={() => markFieldAsTouched("education")}
-      />
+        <Select
+          id="education"
+          label="Pendidikan"
+          placeholder="Pilih pendidikan terakhir"
+          options={educationOptions}
+          value={form.education}
+          error={getVisibleError("education")}
+          onChange={(event) => handleChange("education", event.target.value)}
+          onBlur={() => markFieldAsTouched("education")}
+        />
 
-      <Input
-        id="occupation"
-        label="Pekerjaan"
-        placeholder="Contoh: Ibu Rumah Tangga"
-        value={form.occupation}
-        error={getVisibleError("occupation")}
-        onChange={(event) => handleChange("occupation", event.target.value)}
-        onBlur={() => markFieldAsTouched("occupation")}
-      />
+        <Input
+          id="occupation"
+          label="Pekerjaan"
+          placeholder="Contoh: Ibu Rumah Tangga"
+          value={form.occupation}
+          error={getVisibleError("occupation")}
+          onChange={(event) => handleChange("occupation", event.target.value)}
+          onBlur={() => markFieldAsTouched("occupation")}
+        />
 
-      <Input
-        id="race"
-        label="Ras"
-        placeholder="Contoh: Sunda"
-        value={form.race}
-        error={getVisibleError("race")}
-        onChange={(event) => handleChange("race", event.target.value)}
-        onBlur={() => markFieldAsTouched("race")}
-      />
+        <Input
+          id="race"
+          label="Ras"
+          placeholder="Contoh: Sunda"
+          value={form.race}
+          error={getVisibleError("race")}
+          onChange={(event) => handleChange("race", event.target.value)}
+          onBlur={() => markFieldAsTouched("race")}
+        />
+      </div>
 
-      <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
+      <div className="sticky bottom-0 -mx-5 flex flex-col-reverse gap-2 border-t border-slate-200 bg-white/95 px-5 py-4 backdrop-blur sm:-mx-6 sm:flex-row sm:justify-end sm:px-6">
         <Button
           type="button"
           variant="outline"

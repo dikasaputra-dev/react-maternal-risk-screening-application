@@ -4,10 +4,11 @@ import { ProtectedRoute } from "@/components/layout/protected-route";
 import { PatientWorkflowLayout } from "@/features/patients/components/patient-workflow-layout";
 import { DashboardLayout } from "@/layouts/dashboard-layout";
 import { PublicLayout } from "@/layouts/public-layout";
-import { AuditLogsPage } from "@/pages/audit-logs-page";
+import { AddPatientPage } from "@/pages/add-patient-page";
 import { ClinicalActionsPage } from "@/pages/clinical-actions-page";
 import { DashboardPage } from "@/pages/dashboard-page";
 import { DeliveryOutcomePage } from "@/pages/delivery-outcome-page";
+import { HistoryPage } from "@/pages/history-page";
 import { InitialScreeningPage } from "@/pages/initial-screening-page";
 import { LaborMonitoringPage } from "@/pages/labor-monitoring-page";
 import { LoginPage } from "@/pages/login-page";
@@ -55,6 +56,11 @@ export const appRouter = createBrowserRouter([
           },
 
           {
+            path: "/patients/new",
+            element: <AddPatientPage />,
+          },
+
+          {
             path: "/monitoring",
             element: <MonitoringPage />,
           },
@@ -62,6 +68,11 @@ export const appRouter = createBrowserRouter([
           {
             path: "/reports",
             element: <ReportsPage />,
+          },
+
+          {
+            path: "/history",
+            element: <HistoryPage />,
           },
 
           {
@@ -120,26 +131,9 @@ export const appRouter = createBrowserRouter([
   },
 
   {
-    element: (
-      <ProtectedRoute
-        allowedRoles={["admin"]}
-        requiredPermissions={["view_audit_logs"]}
-      />
-    ),
+    path: "/admin/audit-logs",
 
-    children: [
-      {
-        element: <DashboardLayout />,
-
-        children: [
-          {
-            path: "/admin/audit-logs",
-
-            element: <AuditLogsPage />,
-          },
-        ],
-      },
-    ],
+    element: <Navigate to="/history" replace />,
   },
 
   {

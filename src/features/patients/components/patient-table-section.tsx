@@ -1,10 +1,3 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { ApiErrorState } from "@/components/ui/api-error-state";
 import { Button } from "@/components/ui/button";
 import { TableSkeleton } from "@/components/ui/table-skeleton";
@@ -21,13 +14,6 @@ type PatientTableSectionProps = {
 
   onCreatePatient?: () => void;
 
-  /*
-   * Props lama tetap diterima sementara agar
-   * PatientsPage versi sebelumnya tidak error.
-   *
-   * Tombol edit dan delete tidak lagi
-   * ditampilkan di tabel.
-   */
   canUpdatePatient?: boolean;
   canDeletePatient?: boolean;
 
@@ -68,65 +54,68 @@ export function PatientTableSection({
     canCreatePatient && typeof onCreatePatient === "function";
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div>
-            <CardTitle>Data Pasien</CardTitle>
+    <section className="space-y-5">
+      <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="max-w-2xl">
+          <p className="text-sm font-medium text-[#23736C]">
+            Manajemen Pasien
+          </p>
 
-            <CardDescription>
-              Cari pasien dan buka detail perjalanan pelayanan.
-            </CardDescription>
-          </div>
+          <h2 className="mt-1 text-2xl font-semibold text-slate-950 sm:text-[28px]">
+            Data Pasien Bersalin
+          </h2>
 
-          {canShowCreateButton && (
-            <Button type="button" onClick={onCreatePatient}>
-              Tambah Pasien
-            </Button>
-          )}
+          <p className="mt-2 text-sm leading-6 text-slate-500">
+            Cari pasien, cek status skrining, dan lanjutkan pencatatan klinis
+            dari satu daftar kerja.
+          </p>
         </div>
-      </CardHeader>
 
-      <CardContent>
-        <div className="space-y-5">
-          <PatientListFilters
-            values={filters}
-            formKey={formKey}
-            hasActiveFilters={hasActiveFilters}
-            onSearch={applySearch}
-            onRiskCategoryChange={setRiskCategory}
-            onReset={resetFilters}
+        {canShowCreateButton && (
+          <Button type="button" onClick={onCreatePatient}>
+            Tambah Pasien
+          </Button>
+        )}
+      </div>
+
+      <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5">
+        <PatientListFilters
+          values={filters}
+          formKey={formKey}
+          hasActiveFilters={hasActiveFilters}
+          onSearch={applySearch}
+          onRiskCategoryChange={setRiskCategory}
+          onReset={resetFilters}
+        />
+
+        {patientsQuery.isLoading ? (
+          <TableSkeleton rows={pageSize} columns={6} />
+        ) : patientsQuery.isError ? (
+          <ApiErrorState
+            error={patientsQuery.error}
+            onRetry={() => {
+              void patientsQuery.refetch();
+            }}
           />
-
-          {patientsQuery.isLoading ? (
-            <TableSkeleton rows={pageSize} columns={6} />
-          ) : patientsQuery.isError ? (
-            <ApiErrorState
-              error={patientsQuery.error}
-              onRetry={() => {
-                void patientsQuery.refetch();
-              }}
+        ) : (
+          <>
+            <PatientTable
+              patients={patientsQuery.data?.data ?? []}
+              hasActiveFilters={hasActiveFilters}
             />
-          ) : (
-            <>
-              <PatientTable
-                patients={patientsQuery.data?.data ?? []}
-                hasActiveFilters={hasActiveFilters}
-              />
 
-              {patientsQuery.data && (
-                <PatientListPagination
-                  currentPage={patientsQuery.data.pagination.currentPage}
-                  totalPages={patientsQuery.data.pagination.totalPages}
-                  count={patientsQuery.data.pagination.count}
-                  pageSize={patientsQuery.data.pagination.pageSize}
-                  onPageChange={setPage}
-                />
-              )}
-            </>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+            {patientsQuery.data && (
+              <PatientListPagination
+                currentPage={patientsQuery.data.pagination.currentPage}
+                totalPages={patientsQuery.data.pagination.totalPages}
+                count={patientsQuery.data.pagination.count}
+                pageSize={patientsQuery.data.pagination.pageSize}
+                onPageChange={setPage}
+              />
+            )}
+          </>
+        )}
+      </div>
+    </section>
   );
 }

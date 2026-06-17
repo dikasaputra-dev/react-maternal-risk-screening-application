@@ -31,15 +31,22 @@ const staticPageMeta: Record<string, PageMeta> = {
     subtitle: "Buka laporan klinis pasien dalam satu direktori.",
   },
 
-  "/admin/audit-logs": {
-    title: "Audit Logs",
-    subtitle: "Pantau riwayat aktivitas dan provenance record sistem.",
+  "/history": {
+    title: "History",
+    subtitle: "Pantau riwayat aktivitas sesuai hak akses user.",
   },
 };
 
 function getPatientWorkflowPageMeta(pathname: string): PageMeta | null {
   if (!pathname.startsWith("/patients/")) {
     return null;
+  }
+
+  if (pathname === "/patients/new") {
+    return {
+      title: "Tambah Pasien",
+      subtitle: "Input identitas dasar pasien bersalin.",
+    };
   }
 
   if (pathname.endsWith("/screening")) {
@@ -79,8 +86,8 @@ function getPatientWorkflowPageMeta(pathname: string): PageMeta | null {
 
   if (pathname.endsWith("/history")) {
     return {
-      title: "Riwayat Record",
-      subtitle: "Riwayat immutable seluruh record pasien.",
+      title: "Riwayat Pasien",
+      subtitle: "Riwayat perubahan dan pencatatan pada pasien ini.",
     };
   }
 
@@ -121,7 +128,7 @@ export function DashboardLayout() {
   }, [meta.title]);
 
   return (
-    <div className="flex min-h-screen w-full bg-slate-100">
+    <div className="flex min-h-screen w-full bg-[#F8FAFC]">
       <SkipLink />
 
       <Sidebar activePath={location.pathname} />
@@ -139,7 +146,7 @@ export function DashboardLayout() {
           onOpenSidebar={() => setMobileSidebarOpenedPath(location.pathname)}
         />
 
-        <div className="p-4 sm:p-6">
+        <div className="p-4 sm:p-6 lg:p-8">
           <Outlet />
         </div>
       </main>

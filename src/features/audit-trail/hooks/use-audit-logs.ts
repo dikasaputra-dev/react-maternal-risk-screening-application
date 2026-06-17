@@ -10,6 +10,8 @@ import type { AuditLogListParams } from "../types/audit-log.type";
 export function useAuditLogs(params?: AuditLogListParams) {
   const queryKey = params?.patientId
     ? auditLogQueryKeys.patient(params.patientId, params)
+    : params?.actorId
+      ? auditLogQueryKeys.actor(params.actorId, params)
     : auditLogQueryKeys.list(params);
 
   return useQuery({

@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 
 import { ErrorState } from "@/components/ui/error-state";
 import { getAuthSession } from "@/features/auth/utils/auth-storage";
-import { hasPermission } from "@/features/auth/utils/permission";
+import { hasPermission, hasRole } from "@/features/auth/utils/permission";
 import { AuditLogSection } from "@/features/audit-trail/components/audit-log-section";
 
 export function PatientRecordHistoryPage() {
@@ -13,6 +13,7 @@ export function PatientRecordHistoryPage() {
   const session = getAuthSession();
 
   const canViewPatientHistory = hasPermission(session?.user, "view_patients");
+  const canViewTechnicalDetails = hasRole(session?.user, "admin");
 
   if (!patientId) {
     return (
@@ -35,9 +36,13 @@ export function PatientRecordHistoryPage() {
   return (
     <AuditLogSection
       patientId={patientId}
-      title="Riwayat Record Pasien"
-      description="Immutable event history untuk identitas dan seluruh record klinis pasien."
+      title="Riwayat Pasien"
+      description="Riwayat perubahan identitas dan record klinis untuk pasien ini."
+      noticeTitle="Scope pasien"
+      noticeDescription="Nurse dapat melihat riwayat record pada pasien yang sedang dibuka. Audit global tetap dibatasi sesuai role."
       showPatientColumn={false}
+      showActorColumn
+      canViewTechnicalDetails={canViewTechnicalDetails}
     />
   );
 }

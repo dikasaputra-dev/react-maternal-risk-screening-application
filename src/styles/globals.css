@@ -12,7 +12,8 @@ body,
 
 body {
   min-height: 100vh;
-  background-color: #f1f5f9;
+  background-color: #f8fafc;
+  color: #0f172a;
   font-family:
     Inter,
     system-ui,

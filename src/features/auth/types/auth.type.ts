@@ -26,17 +26,8 @@ export type Permission =
   | "create_newborn_outcome"
   | "update_newborn_outcome"
   | "delete_newborn_outcome"
-  | "view_audit_logs"
-  | "view_admin_stats"
-  /**
-   * Legacy permissions.
-   *
-   * Dipertahankan sementara sampai seluruh fitur screening lama
-   * selesai dimigrasikan ke patient-centric workflow.
-   */
-  | "view_screenings"
-  | "create_screening"
-  | "view_screening_history";
+  | "view_history"
+  | "view_admin_stats";
 
 export type AuthUser = {
   id: string;

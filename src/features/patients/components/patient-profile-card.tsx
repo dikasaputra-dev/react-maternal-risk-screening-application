@@ -84,7 +84,7 @@ export function PatientProfileCard({ patient }: PatientProfileCardProps) {
           {profileItems.map((item) => (
             <div
               key={item.label}
-              className="rounded-2xl border border-slate-200 bg-slate-50 p-4"
+              className="rounded-xl border border-slate-200 bg-slate-50 p-4"
             >
               <dt className="text-sm text-slate-500">{item.label}</dt>
 
@@ -92,7 +92,7 @@ export function PatientProfileCard({ patient }: PatientProfileCardProps) {
             </div>
           ))}
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 md:col-span-2">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 md:col-span-2">
             <dt className="text-sm text-slate-500">
               Sumber Penilaian Risiko Terakhir
             </dt>

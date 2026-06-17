@@ -6,8 +6,6 @@ import { resetInitialScreeningMockStorage } from "@/features/initial-screening/a
 import { resetLaborMonitoringMockStorage } from "@/features/labor-monitoring/api/labor-monitoring-mock-api";
 import { resetNewbornOutcomeMockStorage } from "@/features/newborn-outcomes/api/newborn-outcome-mock-api";
 import { patientJourneyStatusConfig } from "@/features/patient-journey/constants/patient-journey-config";
-import { screeningHistoryMock } from "@/features/screenings/data/screening-history.mock";
-import type { ScreeningHistory } from "@/features/screenings/types/screening-history.type";
 import type { PaginatedResponse } from "@/types/api";
 
 import {
@@ -260,16 +258,6 @@ export async function deletePatientMock(patientId: string) {
   removePatientWorkflowMock(patientId);
 
   return patientId;
-}
-
-export async function getPatientScreeningsMock(
-  patientId: string,
-): Promise<ScreeningHistory[]> {
-  await delay();
-
-  return screeningHistoryMock.filter(
-    (history) => history.patientId === patientId,
-  );
 }
 
 export async function resetPatientsMock() {

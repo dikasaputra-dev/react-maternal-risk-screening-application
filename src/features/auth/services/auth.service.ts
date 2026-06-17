@@ -40,12 +40,8 @@ const adminPermissions: Permission[] = [
   "update_newborn_outcome",
   "delete_newborn_outcome",
 
-  "view_audit_logs",
+  "view_history",
   "view_admin_stats",
-
-  "view_screenings",
-  "create_screening",
-  "view_screening_history",
 ];
 
 const nursePermissions: Permission[] = [
@@ -69,9 +65,7 @@ const nursePermissions: Permission[] = [
   "view_newborn_outcome",
   "create_newborn_outcome",
 
-  "view_screenings",
-  "create_screening",
-  "view_screening_history",
+  "view_history",
 ];
 
 function delay(milliseconds = 600) {

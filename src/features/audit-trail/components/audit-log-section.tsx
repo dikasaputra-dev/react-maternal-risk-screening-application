@@ -21,18 +21,30 @@ import type { AuditLog } from "../types/audit-log.type";
 
 type AuditLogSectionProps = {
   patientId?: string;
+  actorId?: string;
+  actorRole?: string;
 
   title: string;
   description: string;
+  noticeTitle?: string;
+  noticeDescription?: string;
 
   showPatientColumn?: boolean;
+  showActorColumn?: boolean;
+  canViewTechnicalDetails?: boolean;
 };
 
 export function AuditLogSection({
   patientId,
+  actorId,
+  actorRole,
   title,
   description,
+  noticeTitle = "Append-only history",
+  noticeDescription = "Setiap perubahan harus membuat audit event baru. History lama tidak boleh ditimpa atau dihapus oleh frontend.",
   showPatientColumn = true,
+  showActorColumn = true,
+  canViewTechnicalDetails = false,
 }: AuditLogSectionProps) {
   const [selectedLog, setSelectedLog] = useState<AuditLog | null>(null);
 
@@ -41,6 +53,9 @@ export function AuditLogSection({
 
   const auditLogsQuery = useAuditLogs({
     patientId,
+    actorId,
+    actorRole,
+    includeTechnicalDetails: canViewTechnicalDetails,
 
     search: filters.search || undefined,
 
@@ -81,7 +96,9 @@ export function AuditLogSection({
             {auditLogsQuery.isLoading ? (
               <TableSkeleton
                 rows={filters.pageSize}
-                columns={showPatientColumn ? 8 : 7}
+                columns={
+                  6 + Number(showPatientColumn) + Number(showActorColumn)
+                }
               />
             ) : auditLogsQuery.isError ? (
               <ErrorState
@@ -102,6 +119,7 @@ export function AuditLogSection({
                 <AuditLogTable
                   logs={auditLogsQuery.data?.data ?? []}
                   showPatientColumn={showPatientColumn}
+                  showActorColumn={showActorColumn}
                   onViewDetail={setSelectedLog}
                 />
 
@@ -117,14 +135,13 @@ export function AuditLogSection({
               </>
             )}
 
-            <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
-              <p className="text-sm font-semibold text-blue-950">
-                Append-only history
+            <div className="rounded-xl border border-[#BFE3DF] bg-[#EFF8F7] p-4">
+              <p className="text-sm font-semibold text-[#174F49]">
+                {noticeTitle}
               </p>
 
-              <p className="mt-1 text-xs leading-5 text-blue-800">
-                Setiap perubahan harus membuat audit event baru. History lama
-                tidak boleh ditimpa atau dihapus oleh frontend.
+              <p className="mt-1 text-xs leading-5 text-[#23736C]">
+                {noticeDescription}
               </p>
             </div>
           </div>
@@ -135,6 +152,7 @@ export function AuditLogSection({
         <AuditLogDetailModal
           open
           log={selectedLog}
+          canViewTechnicalDetails={canViewTechnicalDetails}
           onClose={() => setSelectedLog(null)}
         />
       )}

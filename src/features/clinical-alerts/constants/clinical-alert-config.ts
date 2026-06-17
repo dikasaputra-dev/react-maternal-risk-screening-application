@@ -38,8 +38,8 @@ export const clinicalAlertConfig: Record<
     label: "Monitoring Belum Dimulai",
     description:
       "Skrining awal telah selesai, tetapi belum ada catatan pemantauan persalinan.",
-    indicatorClassName: "border-blue-200 bg-blue-50 text-blue-800",
-    dotClassName: "bg-blue-600",
+    indicatorClassName: "border-[#BFE3DF] bg-[#EFF8F7] text-[#23736C]",
+    dotClassName: "bg-[#23736C]",
   },
 
   delivery_outcome_pending: {
@@ -54,8 +54,8 @@ export const clinicalAlertConfig: Record<
     label: "Luaran Bayi Belum Dicatat",
     description:
       "Luaran persalinan sudah tersedia, tetapi luaran kelahiran bayi belum dicatat.",
-    indicatorClassName: "border-cyan-200 bg-cyan-50 text-cyan-800",
-    dotClassName: "bg-cyan-600",
+    indicatorClassName: "border-[#BFE3DF] bg-[#EFF8F7] text-[#23736C]",
+    dotClassName: "bg-[#23736C]",
   },
 };
 
@@ -80,6 +80,6 @@ export const clinicalAttentionLevelConfig: Record<
   attention: {
     label: "Perlu Perhatian",
     description: "Pasien memiliki tahapan pelayanan yang perlu dilanjutkan.",
-    className: "border-blue-200 bg-blue-50 text-blue-800",
+    className: "border-[#BFE3DF] bg-[#EFF8F7] text-[#23736C]",
   },
 };

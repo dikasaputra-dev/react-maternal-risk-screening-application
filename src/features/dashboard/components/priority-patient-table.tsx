@@ -82,7 +82,7 @@ export function PriorityPatientTable() {
 
           <Link
             to="/patients?journey_status=active"
-            className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
+            className="text-sm font-medium text-[#23736C] hover:text-[#1d5f59] hover:underline"
           >
             Lihat semua pasien
           </Link>
@@ -147,9 +147,9 @@ export function PriorityPatientTable() {
                       <div className="flex justify-end">
                         <Link
                           to={patientRoutes.detail(patient.id)}
-                          className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                          className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#23736C] focus-visible:ring-offset-2"
                         >
-                          Detail
+                          Lihat Detail
                         </Link>
                       </div>
                     </TableCell>

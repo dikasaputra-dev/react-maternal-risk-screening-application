@@ -29,7 +29,7 @@ export function PatientListPagination({
       <p className="text-sm text-slate-500">
         Menampilkan{" "}
         <span className="font-medium text-slate-700">
-          {firstItem}–{lastItem}
+          {firstItem}-{lastItem}
         </span>{" "}
         dari <span className="font-medium text-slate-700">{count}</span> pasien
       </p>

@@ -139,7 +139,7 @@ export function PrintableClinicalReport({
       <header className="print-break-inside-avoid border-b-2 border-slate-900 pb-5">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-700">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#23736C]">
               MaternityCare
             </p>
 
@@ -221,27 +221,10 @@ export function PrintableClinicalReport({
           />
         </div>
 
-        <div className="mt-4">
-          <div className="flex items-center justify-between gap-4 text-xs">
-            <span className="font-medium text-slate-600">
-              Progress Dokumentasi
-            </span>
-
-            <span className="font-bold text-slate-900">
-              {report.journey.documentedMilestones}/
-              {report.journey.totalMilestones}
-            </span>
-          </div>
-
-          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-200">
-            <div
-              className="h-full rounded-full bg-blue-600"
-              style={{
-                width: `${report.journey.completionPercentage}%`,
-              }}
-            />
-          </div>
-        </div>
+        <p className="mt-4 text-xs text-slate-500">
+          {report.journey.documentedMilestones} dari{" "}
+          {report.journey.totalMilestones} milestone dokumentasi sudah dicatat.
+        </p>
 
         <dl className="mt-4 grid gap-3 sm:grid-cols-2">
           {report.journey.milestones.map((milestone) => (

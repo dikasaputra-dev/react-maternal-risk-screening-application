@@ -21,7 +21,7 @@ export function Checkbox({
     >
       <input
         type="checkbox"
-        className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+        className="mt-1 h-4 w-4 rounded border-slate-300 text-[#23736C] focus:ring-[#23736C]"
         {...props}
       />
 

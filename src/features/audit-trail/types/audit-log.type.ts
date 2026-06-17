@@ -75,6 +75,9 @@ export type AuditLogListParams = {
   modelName?: AuditModelName;
 
   patientId?: string;
+  actorId?: string;
+  actorRole?: string;
+  includeTechnicalDetails?: boolean;
 
   page?: number;
   pageSize?: number;

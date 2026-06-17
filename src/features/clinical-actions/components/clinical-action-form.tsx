@@ -73,7 +73,7 @@ function FormSection({
   children: ReactNode;
 }) {
   return (
-    <section className="space-y-4 rounded-2xl border border-slate-200 p-4">
+    <section className="space-y-4 rounded-xl border border-slate-200 p-4">
       <div>
         <h3 className="font-semibold text-slate-900">{title}</h3>
 
@@ -314,12 +314,12 @@ export function ClinicalActionForm({
         onChange={updateLaboratoryResult}
       />
 
-      <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
-        <p className="text-sm font-semibold text-blue-900">
+      <div className="rounded-xl border border-[#BFE3DF] bg-[#EFF8F7] p-4">
+        <p className="text-sm font-semibold text-[#174F49]">
           Catatan bersifat append-only
         </p>
 
-        <p className="mt-1 text-xs leading-5 text-blue-700">
+        <p className="mt-1 text-xs leading-5 text-[#23736C]">
           Setelah disimpan, catatan tindakan tidak dapat diubah oleh nurse.
           Pastikan data telah diperiksa sebelum melakukan penyimpanan.
         </p>

@@ -47,7 +47,7 @@ function TimelineEventCard({
         <span className="h-2.5 w-2.5 rounded-full bg-current" />
       </div>
 
-      <article className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <article className="mb-6 rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <Badge variant="default">{eventConfig.label}</Badge>
@@ -118,11 +118,11 @@ export function ClinicalTimeline({ events }: ClinicalTimelineProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Clinical Timeline</CardTitle>
+        <CardTitle>Riwayat Pasien</CardTitle>
 
         <CardDescription>
-          Urutan aktivitas pelayanan pasien dari yang paling baru hingga paling
-          lama, lengkap dengan provenance setiap record.
+          Riwayat aktivitas pelayanan pasien dari yang paling baru hingga
+          paling lama.
         </CardDescription>
       </CardHeader>
 

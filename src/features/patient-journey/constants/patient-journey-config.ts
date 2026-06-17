@@ -72,7 +72,7 @@ export const clinicalTimelineEventConfig: Record<
 > = {
   initial_screening: {
     label: "Skrining Awal",
-    markerClassName: "border-blue-200 bg-blue-100 text-blue-700",
+    markerClassName: "border-[#BFE3DF] bg-[#EFF8F7] text-[#23736C]",
   },
 
   labor_monitoring: {
@@ -92,6 +92,6 @@ export const clinicalTimelineEventConfig: Record<
 
   newborn_outcome: {
     label: "Luaran Kelahiran Bayi",
-    markerClassName: "border-cyan-200 bg-cyan-100 text-cyan-700",
+    markerClassName: "border-[#BFE3DF] bg-[#EFF8F7] text-[#23736C]",
   },
 };

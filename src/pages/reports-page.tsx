@@ -2,6 +2,7 @@ import { type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -80,16 +81,13 @@ export function ReportsPage() {
                 name="search"
                 defaultValue={search}
                 placeholder="Cari nama pasien..."
-                className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#23736C] focus:ring-2 focus:ring-[#23736C]/15"
               />
             </label>
 
-            <button
-              type="submit"
-              className="inline-flex h-10 items-center justify-center rounded-xl bg-blue-600 px-4 text-sm font-medium text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-            >
+            <Button type="submit">
               Cari
-            </button>
+            </Button>
           </form>
 
           {patientsQuery.isLoading ? (
@@ -155,9 +153,9 @@ export function ReportsPage() {
                         <div className="flex justify-end">
                           <Link
                             to={patientRoutes.report(patient.id)}
-                            className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#23736C] focus-visible:ring-offset-2"
                           >
-                            Buka Laporan
+                            Buka Detail
                           </Link>
                         </div>
                       </TableCell>

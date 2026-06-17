@@ -11,9 +11,9 @@ type TableProps = TableHTMLAttributes<HTMLTableElement>;
 
 export function Table({ className, ...props }: TableProps) {
   return (
-    <div className="w-full overflow-x-auto rounded-2xl border border-slate-200">
+    <div className="w-full overflow-x-auto rounded-xl border border-slate-200 bg-white">
       <table
-        className={cn("w-full min-w-760px text-left text-sm", className)}
+        className={cn("w-full min-w-[760px] text-left text-sm", className)}
         {...props}
       />
     </div>
@@ -39,7 +39,7 @@ export function TableBody({ className, ...props }: TableBodyProps) {
 type TableRowProps = HTMLAttributes<HTMLTableRowElement>;
 
 export function TableRow({ className, ...props }: TableRowProps) {
-  return <tr className={cn("bg-white", className)} {...props} />;
+  return <tr className={cn("bg-white hover:bg-slate-50/70", className)} {...props} />;
 }
 
 type TableHeadProps = ThHTMLAttributes<HTMLTableCellElement>;
@@ -47,7 +47,7 @@ type TableHeadProps = ThHTMLAttributes<HTMLTableCellElement>;
 export function TableHead({ className, ...props }: TableHeadProps) {
   return (
     <th
-      className={cn("whitespace-nowrap px-4 py-3 font-medium", className)}
+      className={cn("whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-normal", className)}
       {...props}
     />
   );
@@ -56,5 +56,5 @@ export function TableHead({ className, ...props }: TableHeadProps) {
 type TableCellProps = TdHTMLAttributes<HTMLTableCellElement>;
 
 export function TableCell({ className, ...props }: TableCellProps) {
-  return <td className={cn("px-4 py-3 align-middle", className)} {...props} />;
+  return <td className={cn("px-4 py-3.5 align-middle", className)} {...props} />;
 }

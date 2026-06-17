@@ -37,7 +37,7 @@ export function NewbornOutcomeResultCard({
       </CardHeader>
 
       <CardContent>
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
           <p className="text-sm text-slate-500">Luaran Bayi</p>
 
           <h3 className="mt-1 text-lg font-semibold text-slate-950">
@@ -49,18 +49,20 @@ export function NewbornOutcomeResultCard({
           </p>
 
           {outcome.outcomeType === "apgar" && (
-            <div className="mt-5 inline-flex items-baseline gap-2 rounded-2xl border border-blue-200 bg-blue-50 px-5 py-4">
-              <span className="text-4xl font-bold text-blue-900">
+            <div className="mt-5 inline-flex items-baseline gap-2 rounded-xl border border-[#BFE3DF] bg-[#EFF8F7] px-5 py-4">
+              <span className="text-4xl font-semibold text-[#174F49]">
                 {outcome.apgarScore}
               </span>
 
-              <span className="text-sm font-medium text-blue-700">dari 10</span>
+              <span className="text-sm font-medium text-[#23736C]">
+                dari 10
+              </span>
             </div>
           )}
         </div>
 
         <dl className="mt-5 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <dt className="text-sm text-slate-500">Tanggal Pencatatan</dt>
 
             <dd className="mt-1 font-medium text-slate-900">
@@ -68,7 +70,7 @@ export function NewbornOutcomeResultCard({
             </dd>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <dt className="text-sm text-slate-500">Dicatat Oleh</dt>
 
             <dd className="mt-1 font-medium text-slate-900">
@@ -77,12 +79,12 @@ export function NewbornOutcomeResultCard({
           </div>
         </dl>
 
-        <div className="mt-5 rounded-2xl border border-blue-200 bg-blue-50 p-4">
-          <p className="text-sm font-semibold text-blue-900">
+        <div className="mt-5 rounded-xl border border-[#BFE3DF] bg-[#EFF8F7] p-4">
+          <p className="text-sm font-semibold text-[#174F49]">
             Record immutable
           </p>
 
-          <p className="mt-1 text-xs leading-5 text-blue-700">
+          <p className="mt-1 text-xs leading-5 text-[#23736C]">
             Luaran kelahiran bayi tidak dapat diedit atau dihapus dari halaman
             pelayanan. Koreksi harus melalui prosedur amendment dan audit log.
           </p>

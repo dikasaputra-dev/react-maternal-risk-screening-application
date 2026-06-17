@@ -31,10 +31,10 @@ export function ProtectedRoute({
       <div
         role="status"
         aria-live="polite"
-        className="flex min-h-screen items-center justify-center bg-slate-100 p-6"
+        className="flex min-h-screen items-center justify-center bg-[#F8FAFC] p-6"
       >
         <div className="text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-blue-600" />
+          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-[#23736C]" />
 
           <p className="mt-4 text-sm font-medium text-slate-700">
             Memulihkan sesi...

@@ -46,7 +46,7 @@ export function PatientClinicalReportPage() {
       <div
         role="status"
         aria-live="polite"
-        className="min-h-screen bg-slate-100 p-4 sm:p-6"
+        className="min-h-screen bg-[#F8FAFC] p-4 sm:p-6"
       >
         <span className="sr-only">Memuat laporan klinis...</span>
 
@@ -63,7 +63,7 @@ export function PatientClinicalReportPage() {
 
   if (reportQuery.isError || !reportQuery.data) {
     return (
-      <div className="min-h-screen bg-slate-100 p-4 sm:p-6">
+      <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-6">
         <div className="mx-auto max-w-5xl">
           <ErrorState
             title="Laporan klinis gagal dimuat"
@@ -86,17 +86,17 @@ export function PatientClinicalReportPage() {
   const report = reportQuery.data;
 
   return (
-    <div className="min-h-screen bg-slate-100 p-4 sm:p-6">
+    <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-6">
       <div className="mx-auto max-w-5xl">
         <div
           data-print-hidden="true"
-          className="mb-5 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+          className="mb-5 flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:justify-between"
         >
           <Link
             to={patientRoutes.detail(report.patient.id)}
-            className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#23736C] focus-visible:ring-offset-2"
           >
-            ← Kembali ke Ringkasan Pasien
+            Kembali ke Ringkasan Pasien
           </Link>
 
           <ClinicalReportActions

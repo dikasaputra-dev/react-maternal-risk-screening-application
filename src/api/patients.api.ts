@@ -19,7 +19,6 @@ import type {
   PatientFormValues,
 } from "@/features/patients/types/patient.type";
 import { mapPatientWorkflowStatusDto } from "@/features/patients/mappers/patient-workflow.mapper";
-import type { ScreeningHistory } from "@/features/screenings/types/screening-history.type";
 import type { PaginatedResponse } from "@/types/api";
 
 export type PatientListParams = {
@@ -111,10 +110,3 @@ export async function getPatientWorkflowStatus(patientId: string) {
   return mapPatientWorkflowStatusDto(dto);
 }
 
-export async function getPatientScreenings(patientId: string) {
-  const response = await apiClient.get<ScreeningHistory[]>(
-    `/api/patients/${patientId}/screenings/`,
-  );
-
-  return unwrapApiData<ScreeningHistory[]>(response.data);
-}

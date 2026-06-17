@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Alert } from "@/components/ui/alert";
 import { loginService } from "@/features/auth/services/auth.service";
 import type { LoginFormValues } from "@/features/auth/types/auth.type";
 import { saveAuthSession } from "@/features/auth/utils/auth-storage";
@@ -49,9 +50,7 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="rounded-xl bg-red-50 p-3 text-sm text-red-700">
-          {error}
-        </div>
+        <Alert variant="danger" title="Login gagal" description={error} />
       )}
 
       <Input
@@ -73,11 +72,11 @@ export function LoginForm() {
       />
 
       <Button type="submit" loading={loading} className="w-full">
-        Login
+        Masuk
       </Button>
 
       <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
-        <p className="font-medium text-slate-800">Dummy account:</p>
+        <p className="font-medium text-slate-800">Akun dummy:</p>
         <p>Admin: admin@mail.com / bebas</p>
         <p>Nurse: nurse@mail.com / bebas</p>
       </div>

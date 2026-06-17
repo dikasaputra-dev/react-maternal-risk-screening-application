@@ -78,10 +78,10 @@ export function NewbornOutcomeForm({
               <label
                 key={option.value}
                 className={cn(
-                  "flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition",
-                  "focus-within:ring-2 focus-within:ring-blue-500 focus-within:ring-offset-2",
+                  "flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition",
+                  "focus-within:ring-2 focus-within:ring-[#23736C] focus-within:ring-offset-2",
                   isSelected
-                    ? "border-blue-500 bg-blue-50"
+                    ? "border-[#23736C] bg-[#EFF8F7]"
                     : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50",
                   isSubmitting && "cursor-not-allowed opacity-60",
                 )}
@@ -92,7 +92,7 @@ export function NewbornOutcomeForm({
                   value={option.value}
                   checked={isSelected}
                   disabled={isSubmitting}
-                  className="mt-1 h-4 w-4 border-slate-300 text-blue-600 focus:ring-blue-500"
+                  className="mt-1 h-4 w-4 border-slate-300 text-[#23736C] focus:ring-[#23736C]"
                   onChange={() => handleOutcomeChange(option.value)}
                 />
 
@@ -118,7 +118,7 @@ export function NewbornOutcomeForm({
       </fieldset>
 
       {form.outcomeType === "apgar" && (
-        <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
+        <div className="rounded-xl border border-[#BFE3DF] bg-[#EFF8F7] p-4">
           <div className="max-w-sm">
             <Input
               id="apgarScore"
@@ -142,13 +142,13 @@ export function NewbornOutcomeForm({
             />
           </div>
 
-          <p className="mt-3 text-xs leading-5 text-blue-700">
+          <p className="mt-3 text-xs leading-5 text-[#23736C]">
             Skor harus berupa bilangan bulat pada skala 0 sampai 10.
           </p>
         </div>
       )}
 
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
         <p className="text-sm font-semibold text-amber-900">
           Hasil tidak dapat diubah
         </p>

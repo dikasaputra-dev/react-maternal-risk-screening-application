@@ -63,7 +63,7 @@ export function AuditLogFilters({
         <Input
           id="auditSearch"
           name="search"
-          label="Cari Audit Log"
+          label="Cari History"
           placeholder="Pasien, user, object ID..."
           defaultValue={values.search}
         />

@@ -23,10 +23,6 @@ export const patientQueryKeys = {
     return [...patientQueryKeys.detail(patientId), "workflow"] as const;
   },
 
-  screenings(patientId: string) {
-    return [...patientQueryKeys.detail(patientId), "screenings"] as const;
-  },
-
   initialScreening(patientId: string) {
     return [
       ...patientQueryKeys.detail(patientId),

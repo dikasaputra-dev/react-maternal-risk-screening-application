@@ -52,9 +52,9 @@ export function PatientWorkflowLayout() {
         action={
           <Link
             to={patientRoutes.list}
-            className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-medium text-slate-900 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-900 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#23736C] focus-visible:ring-offset-2"
           >
-            Kembali ke Patients
+            Kembali ke Pasien
           </Link>
         }
       />
@@ -66,29 +66,29 @@ export function PatientWorkflowLayout() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Link
           to={patientRoutes.list}
-          className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          className="inline-flex items-center text-sm font-medium text-[#23736C] hover:text-[#1d5f59] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#23736C] focus-visible:ring-offset-2"
         >
-          ← Kembali ke Data Pasien
+          Kembali ke Data Pasien
         </Link>
 
         <div className="flex flex-wrap gap-2">
           <Link
             to={patientRoutes.journey(patientId)}
-            className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#23736C] focus-visible:ring-offset-2"
           >
-            Ringkasan Perjalanan
+            Riwayat Pasien
           </Link>
 
           <Link
             to={patientRoutes.history(patientId)}
-            className="inline-flex h-9 items-center justify-center rounded-xl border border-violet-300 bg-violet-50 px-3 text-sm font-medium text-violet-800 transition hover:bg-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#23736C] focus-visible:ring-offset-2"
           >
-            Riwayat Record
+            Riwayat Pasien
           </Link>
 
           <Link
             to={patientRoutes.report(patientId)}
-            className="inline-flex h-9 items-center justify-center rounded-xl border border-blue-300 bg-blue-50 px-3 text-sm font-medium text-blue-800 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#23736C] focus-visible:ring-offset-2"
           >
             Laporan Klinis
           </Link>

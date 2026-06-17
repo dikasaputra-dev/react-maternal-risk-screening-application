@@ -53,14 +53,14 @@ export function ClinicalRecordProvenance({
   }
 
   return (
-    <section className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
+    <section className="rounded-xl border border-[#BFE3DF] bg-[#EFF8F7] p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-blue-950">
+          <h3 className="text-sm font-semibold text-[#174F49]">
             Clinical Record Provenance
           </h3>
 
-          <p className="mt-1 text-xs leading-5 text-blue-800">
+          <p className="mt-1 text-xs leading-5 text-[#23736C]">
             Metadata asal record untuk kebutuhan penelusuran dan audit.
           </p>
         </div>
@@ -70,47 +70,49 @@ export function ClinicalRecordProvenance({
 
       <dl className="mt-4 grid gap-3 sm:grid-cols-2">
         <div>
-          <dt className="text-xs text-blue-700">Jenis Record</dt>
+          <dt className="text-xs text-[#23736C]">Jenis Record</dt>
 
-          <dd className="mt-1 text-sm font-semibold text-blue-950">
+          <dd className="mt-1 text-sm font-semibold text-[#174F49]">
             {recordType}
           </dd>
         </div>
 
         <div>
-          <dt className="text-xs text-blue-700">Record ID</dt>
+          <dt className="text-xs text-[#23736C]">Record ID</dt>
 
-          <dd className="mt-1 break-all text-sm font-semibold text-blue-950">
+          <dd className="mt-1 break-all text-sm font-semibold text-[#174F49]">
             {recordId ?? "Tidak tersedia"}
           </dd>
         </div>
 
         <div>
-          <dt className="text-xs text-blue-700">Sumber</dt>
+          <dt className="text-xs text-[#23736C]">Sumber</dt>
 
-          <dd className="mt-1 text-sm font-semibold text-blue-950">{source}</dd>
+          <dd className="mt-1 text-sm font-semibold text-[#174F49]">
+            {source}
+          </dd>
         </div>
 
         <div>
-          <dt className="text-xs text-blue-700">Dicatat Oleh</dt>
+          <dt className="text-xs text-[#23736C]">Dicatat Oleh</dt>
 
-          <dd className="mt-1 text-sm font-semibold text-blue-950">
+          <dd className="mt-1 text-sm font-semibold text-[#174F49]">
             {recordedBy ?? "Sistem"}
           </dd>
         </div>
 
         <div>
-          <dt className="text-xs text-blue-700">Waktu Pencatatan</dt>
+          <dt className="text-xs text-[#23736C]">Waktu Pencatatan</dt>
 
-          <dd className="mt-1 text-sm font-semibold text-blue-950">
+          <dd className="mt-1 text-sm font-semibold text-[#174F49]">
             {formatDateTime(recordedAt)}
           </dd>
         </div>
 
         <div>
-          <dt className="text-xs text-blue-700">IP Address</dt>
+          <dt className="text-xs text-[#23736C]">IP Address</dt>
 
-          <dd className="mt-1 text-sm font-semibold text-blue-950">
+          <dd className="mt-1 text-sm font-semibold text-[#174F49]">
             {ipAddress ?? "Tidak tersedia"}
           </dd>
         </div>
