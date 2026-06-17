@@ -14,7 +14,6 @@ export const env = {
     auth: readBooleanEnv(import.meta.env.VITE_MOCK_AUTH, true),
     patients: readBooleanEnv(import.meta.env.VITE_MOCK_PATIENTS, true),
     screenings: readBooleanEnv(import.meta.env.VITE_MOCK_SCREENINGS, true),
-    quiz: readBooleanEnv(import.meta.env.VITE_MOCK_QUIZ, true),
     admin: readBooleanEnv(import.meta.env.VITE_MOCK_ADMIN, true),
   },
 };

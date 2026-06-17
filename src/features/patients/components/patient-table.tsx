@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   Table,
@@ -11,38 +11,40 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { RiskBadge } from "@/features/clinical-risk/components/risk-badge";
-import {
-  calculateAgeFromDateOfBirth,
-  formatDate,
-} from "@/lib/date";
+import { patientJourneyStatusConfig } from "@/features/patient-journey/constants/patient-journey-config";
+import { calculateAgeFromDateOfBirth, formatDateTime } from "@/lib/date";
 
-import {
-  educationLabelMap,
-  religionLabelMap,
-} from "../constants/patient-options";
 import { patientRoutes } from "../constants/patient-routes";
-import type { Patient } from "../types/patient.type";
+import type { PatientListItem } from "../types/patient-list.type";
 
 type PatientTableProps = {
-  patients: Patient[];
-  onEdit: (patient: Patient) => void;
-  onDelete: (patientId: string) => void;
-  canEdit?: boolean;
-  canDelete?: boolean;
+  patients: PatientListItem[];
+  hasActiveFilters?: boolean;
 };
+
+function getLastAssessmentText(patient: PatientListItem) {
+  if (!patient.latestRisk?.assessedAt) {
+    return "Belum dinilai";
+  }
+
+  return formatDateTime(patient.latestRisk.assessedAt);
+}
 
 export function PatientTable({
   patients,
-  onEdit,
-  onDelete,
-  canEdit = true,
-  canDelete = true,
+  hasActiveFilters = false,
 }: PatientTableProps) {
   if (patients.length === 0) {
     return (
       <EmptyState
-        title="Data pasien tidak ditemukan"
-        description="Belum ada pasien yang sesuai dengan kata kunci pencarian."
+        title={
+          hasActiveFilters ? "Pasien tidak ditemukan" : "Belum ada data pasien"
+        }
+        description={
+          hasActiveFilters
+            ? "Tidak ada pasien yang sesuai dengan pencarian atau filter risiko."
+            : "Data pasien akan tampil setelah pasien pertama ditambahkan."
+        }
       />
     );
   }
@@ -51,103 +53,88 @@ export function PatientTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Nama</TableHead>
-          <TableHead>Tanggal Lahir</TableHead>
-          <TableHead>Usia</TableHead>
-          <TableHead>Pekerjaan</TableHead>
-          <TableHead>Ras</TableHead>
+          <TableHead>Nama Pasien</TableHead>
+
+          <TableHead className="hidden md:table-cell">Usia</TableHead>
+
+          <TableHead className="hidden lg:table-cell">Status</TableHead>
+
           <TableHead>Risiko Terakhir</TableHead>
-          <TableHead className="text-right">
-            Aksi
+
+          <TableHead className="hidden xl:table-cell">
+            Penilaian Terakhir
           </TableHead>
+
+          <TableHead className="text-right">Aksi</TableHead>
         </TableRow>
       </TableHeader>
 
       <TableBody>
-        {patients.map((patient) => (
-          <TableRow key={patient.id}>
-            <TableCell>
-              <div>
-                <p className="font-medium text-slate-900">
-                  {patient.fullName}
-                </p>
+        {patients.map((patient) => {
+          const statusConfig =
+            patientJourneyStatusConfig[patient.journey.status];
 
-                <p className="mt-1 text-xs text-slate-500">
-                  {religionLabelMap[patient.religion]}
-                  {" · "}
-                  {educationLabelMap[patient.education]}
-                </p>
-              </div>
-            </TableCell>
+          const patientAge = calculateAgeFromDateOfBirth(patient.dateOfBirth);
 
-            <TableCell>
-              {formatDate(patient.dateOfBirth)}
-            </TableCell>
+          return (
+            <TableRow key={patient.id}>
+              <TableCell>
+                <div className="min-w-44">
+                  <p className="font-semibold text-slate-900">
+                    {patient.fullName}
+                  </p>
 
-            <TableCell>
-              {calculateAgeFromDateOfBirth(
-                patient.dateOfBirth,
-              )}{" "}
-              tahun
-            </TableCell>
+                  <div className="mt-1 space-y-1 text-xs text-slate-500 md:hidden">
+                    <p>
+                      {patientAge} tahun
+                      {" · "}
+                      {statusConfig.label}
+                    </p>
 
-            <TableCell>
-              {patient.occupation}
-            </TableCell>
+                    <p>{getLastAssessmentText(patient)}</p>
+                  </div>
+                </div>
+              </TableCell>
 
-            <TableCell>
-              {patient.race}
-            </TableCell>
+              <TableCell className="hidden md:table-cell">
+                <span className="whitespace-nowrap text-sm text-slate-700">
+                  {patientAge} tahun
+                </span>
+              </TableCell>
 
-            <TableCell>
-              <RiskBadge
-                category={
-                  patient.latestRisk?.category
-                }
-                score={patient.latestRisk?.score}
-              />
-            </TableCell>
+              <TableCell className="hidden lg:table-cell">
+                <Badge variant={statusConfig.badgeVariant}>
+                  {statusConfig.label}
+                </Badge>
+              </TableCell>
 
-            <TableCell>
-              <div className="flex justify-end gap-2">
-                <Link
-                  to={patientRoutes.detail(
-                    patient.id,
-                  )}
-                  className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-                >
-                  Detail
-                </Link>
+              <TableCell>
+                <RiskBadge
+                  category={patient.latestRisk?.category}
+                  score={patient.latestRisk?.score}
+                  showScore
+                />
+              </TableCell>
 
-                {canEdit && (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() =>
-                      onEdit(patient)
-                    }
+              <TableCell className="hidden xl:table-cell">
+                <span className="whitespace-nowrap text-sm text-slate-500">
+                  {getLastAssessmentText(patient)}
+                </span>
+              </TableCell>
+
+              <TableCell>
+                <div className="flex justify-end">
+                  <Link
+                    to={patientRoutes.detail(patient.id)}
+                    className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                   >
-                    Edit
-                  </Button>
-                )}
-
-                {canDelete && (
-                  <Button
-                    type="button"
-                    variant="danger"
-                    size="sm"
-                    onClick={() =>
-                      onDelete(patient.id)
-                    }
-                  >
-                    Hapus
-                  </Button>
-                )}
-              </div>
-            </TableCell>
-          </TableRow>
-        ))}
+                    Detail
+                  </Link>
+                </div>
+              </TableCell>
+            </TableRow>
+          );
+        })}
       </TableBody>
     </Table>
   );

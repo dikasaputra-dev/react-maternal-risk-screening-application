@@ -1,69 +1,124 @@
-import type { AuthUser, Permission, UserRole } from "../types/auth.type";
+type PermissionUser =
+  | {
+      role?:
+        | string
+        | {
+            key?: string;
+            name?: string;
+          }
+        | null;
+
+      permissions?: Array<
+        | string
+        | {
+            key?: string;
+            name?: string;
+          }
+      > | null;
+    }
+  | null
+  | undefined;
+
+export function getUserRole(user: PermissionUser): string | null {
+  const role = user?.role;
+
+  if (typeof role === "string") {
+    const normalizedRole = role.trim();
+
+    return normalizedRole || null;
+  }
+
+  if (role && typeof role === "object") {
+    if (typeof role.key === "string" && role.key.trim()) {
+      return role.key.trim();
+    }
+
+    if (typeof role.name === "string" && role.name.trim()) {
+      return role.name.trim().toLowerCase();
+    }
+  }
+
+  return null;
+}
+
+export function getUserPermissions(user: PermissionUser): string[] {
+  const permissions = user?.permissions;
+
+  if (!Array.isArray(permissions)) {
+    return [];
+  }
+
+  return Array.from(
+    new Set(
+      permissions
+        .map((permission) => {
+          if (typeof permission === "string") {
+            return permission.trim();
+          }
+
+          if (typeof permission.key === "string" && permission.key.trim()) {
+            return permission.key.trim();
+          }
+
+          if (typeof permission.name === "string" && permission.name.trim()) {
+            return permission.name.trim();
+          }
+
+          return "";
+        })
+        .filter(Boolean),
+    ),
+  );
+}
 
 export function hasRole(
-  user: AuthUser | null | undefined,
-  roles: readonly UserRole[],
-) {
-  if (!user) {
+  user: PermissionUser,
+  allowedRoles: string | string[],
+): boolean {
+  const userRole = getUserRole(user);
+
+  if (!userRole) {
     return false;
   }
 
-  return roles.includes(user.role);
+  const normalizedAllowedRoles = Array.isArray(allowedRoles)
+    ? allowedRoles
+    : [allowedRoles];
+
+  return normalizedAllowedRoles.includes(userRole);
 }
 
 export function hasPermission(
-  user: AuthUser | null | undefined,
-  permission: Permission,
-) {
-  if (!user) {
-    return false;
-  }
-
-  if (!Array.isArray(user.permissions)) {
-    return false;
-  }
-
-  return user.permissions.includes(permission);
-}
-
-export function hasAnyPermission(
-  user: AuthUser | null | undefined,
-  permissions: readonly Permission[],
-) {
-  if (!user) {
-    return false;
-  }
-
-  if (!Array.isArray(user.permissions)) {
-    return false;
-  }
-
-  return permissions.some((permission) =>
-    user.permissions.includes(permission),
-  );
+  user: PermissionUser,
+  permission: string,
+): boolean {
+  return getUserPermissions(user).includes(permission);
 }
 
 export function hasEveryPermission(
-  user: AuthUser | null | undefined,
-  permissions: readonly Permission[],
-) {
-  if (!user) {
-    return false;
+  user: PermissionUser,
+  permissions: string[],
+): boolean {
+  if (permissions.length === 0) {
+    return true;
   }
 
-  if (!Array.isArray(user.permissions)) {
-    return false;
-  }
+  const userPermissions = getUserPermissions(user);
 
   return permissions.every((permission) =>
-    user.permissions.includes(permission),
+    userPermissions.includes(permission),
   );
 }
 
-export function isAdmin(user: AuthUser | null | undefined) {
-  return user?.role === "admin";
-}
+export function hasAnyPermission(
+  user: PermissionUser,
+  permissions: string[],
+): boolean {
+  if (permissions.length === 0) {
+    return true;
+  }
 
-export function isNurse(user: AuthUser | null | undefined) {
-  return user?.role === "nurse";
+  const userPermissions = getUserPermissions(user);
+
+  return permissions.some((permission) => userPermissions.includes(permission));
 }

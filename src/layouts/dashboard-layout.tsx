@@ -13,17 +13,27 @@ type PageMeta = {
 const staticPageMeta: Record<string, PageMeta> = {
   "/dashboard": {
     title: "Dashboard",
-    subtitle: "Ringkasan pelayanan pasien bersalin.",
+    subtitle: "Ringkasan kondisi dan pelayanan pasien.",
   },
 
   "/patients": {
-    title: "Patients",
-    subtitle: "Kelola identitas dan pelayanan pasien.",
+    title: "Pasien",
+    subtitle: "Kelola identitas dan perjalanan pelayanan pasien.",
+  },
+
+  "/monitoring": {
+    title: "Pemantauan",
+    subtitle: "Akses cepat pasien yang sedang menjalani pemantauan persalinan.",
+  },
+
+  "/reports": {
+    title: "Laporan",
+    subtitle: "Buka laporan klinis pasien dalam satu direktori.",
   },
 
   "/admin/audit-logs": {
     title: "Audit Logs",
-    subtitle: "Pantau aktivitas dan perubahan data sistem.",
+    subtitle: "Pantau riwayat aktivitas dan provenance record sistem.",
   },
 };
 
@@ -42,7 +52,7 @@ function getPatientWorkflowPageMeta(pathname: string): PageMeta | null {
   if (pathname.endsWith("/monitoring")) {
     return {
       title: "Pemantauan Persalinan",
-      subtitle: "Pemantauan kondisi ibu dan janin secara berkala.",
+      subtitle: "Catat perkembangan kondisi ibu dan janin.",
     };
   }
 
@@ -67,17 +77,24 @@ function getPatientWorkflowPageMeta(pathname: string): PageMeta | null {
     };
   }
 
+  if (pathname.endsWith("/history")) {
+    return {
+      title: "Riwayat Record",
+      subtitle: "Riwayat immutable seluruh record pasien.",
+    };
+  }
+
   return {
     title: "Detail Pasien",
-    subtitle: "Identitas dan alur pelayanan pasien.",
+    subtitle: "Ringkasan identitas dan perjalanan pelayanan pasien.",
   };
 }
 
 function getPageMeta(pathname: string): PageMeta {
-  const patientWorkflowMeta = getPatientWorkflowPageMeta(pathname);
+  const patientPageMeta = getPatientWorkflowPageMeta(pathname);
 
-  if (patientWorkflowMeta) {
-    return patientWorkflowMeta;
+  if (patientPageMeta) {
+    return patientPageMeta;
   }
 
   return (

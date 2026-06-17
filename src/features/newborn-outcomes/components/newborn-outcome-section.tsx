@@ -12,7 +12,6 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { Modal } from "@/components/ui/modal";
 import { TableSkeleton } from "@/components/ui/table-skeleton";
-import { useToast } from "@/components/ui/toast-context";
 import { getErrorMessage } from "@/lib/error";
 
 import { NewbornOutcomeForm } from "./newborn-outcome-form";
@@ -20,6 +19,7 @@ import { NewbornOutcomeResultCard } from "./newborn-outcome-result-card";
 import { useNewbornOutcome } from "../hooks/use-newborn-outcome";
 import { useCreateNewbornOutcome } from "../hooks/use-newborn-outcome-mutations";
 import type { NewbornOutcomeFormValues } from "../types/newborn-outcome.type";
+import { useToast } from "@/components/ui/use-toast";
 
 type NewbornOutcomeSectionProps = {
   patientId: string;

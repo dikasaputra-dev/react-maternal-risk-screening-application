@@ -1,12 +1,11 @@
-import { AdminStatsSection } from "@/features/admin/components/admin-stats-section";
-import { AuditLogSection } from "@/features/admin/components/audit-log-section";
+import { AuditLogSection } from "@/features/audit-trail/components/audit-log-section";
 
 export function AuditLogsPage() {
   return (
-    <div className="space-y-6">
-      <AdminStatsSection />
-
-      <AuditLogSection />
-    </div>
+    <AuditLogSection
+      title="Audit Trail Sistem"
+      description="Pantau seluruh aktivitas, perubahan record, actor, provenance, dan snapshot data sistem."
+      showPatientColumn
+    />
   );
 }

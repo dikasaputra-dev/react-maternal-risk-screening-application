@@ -86,6 +86,9 @@ export function usePatientJourney(patientId: string | undefined) {
 
   return {
     data,
+
+    patient: patientQuery.data ?? null,
+
     isLoading,
     isError,
     refetch,

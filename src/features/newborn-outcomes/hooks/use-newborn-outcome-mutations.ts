@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { createNewbornOutcome } from "@/api/newborn-outcome.api";
 import { env } from "@/config/env";
+import { dashboardQueryKeys } from "@/features/dashboard/constants/dashboard-query-keys";
 import { patientQueryKeys } from "@/features/patients/constants/patient-query-keys";
 
 import { createNewbornOutcomeMock } from "../api/newborn-outcome-mock-api";
@@ -36,6 +37,14 @@ export function useCreateNewbornOutcome() {
 
         queryClient.invalidateQueries({
           queryKey: patientQueryKeys.detail(variables.patientId),
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: patientQueryKeys.lists(),
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: dashboardQueryKeys.all,
         }),
       ]);
     },

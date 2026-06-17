@@ -48,13 +48,6 @@ Project ini dibangun dengan pendekatan frontend modern, modular, role-based acce
 - Filter tanggal
 - Mock/API integration ready
 
-### Public Quiz
-
-- Public quiz tanpa login
-- Submit quiz
-- Result page by token
-- Mock/API integration ready
-
 ### Admin
 
 - Admin stats cards
@@ -102,7 +95,6 @@ src/
 │   ├── auth.api.ts
 │   ├── client.ts
 │   ├── patients.api.ts
-│   ├── quiz.api.ts
 │   └── screenings.api.ts
 │
 ├── app/
@@ -127,7 +119,6 @@ src/
 │   ├── admin/
 │   ├── auth/
 │   ├── patients/
-│   ├── quiz/
 │   └── screenings/
 │
 ├── layouts/
@@ -196,7 +187,6 @@ VITE_API_BASE_URL=http://localhost:8000
 VITE_MOCK_AUTH=true
 VITE_MOCK_PATIENTS=true
 VITE_MOCK_SCREENINGS=true
-VITE_MOCK_QUIZ=true
 VITE_MOCK_ADMIN=true
 ```
 
@@ -208,7 +198,6 @@ VITE_API_BASE_URL=https://your-backend-url.com
 VITE_MOCK_AUTH=false
 VITE_MOCK_PATIENTS=false
 VITE_MOCK_SCREENINGS=false
-VITE_MOCK_QUIZ=false
 VITE_MOCK_ADMIN=false
 ```
 
@@ -222,7 +211,6 @@ Project ini mendukung mock/API switch per module.
 VITE_MOCK_AUTH
 VITE_MOCK_PATIENTS
 VITE_MOCK_SCREENINGS
-VITE_MOCK_QUIZ
 VITE_MOCK_ADMIN
 ```
 
@@ -234,7 +222,6 @@ Contoh:
 VITE_MOCK_AUTH=false
 VITE_MOCK_PATIENTS=true
 VITE_MOCK_SCREENINGS=true
-VITE_MOCK_QUIZ=true
 VITE_MOCK_ADMIN=true
 ```
 
@@ -328,8 +315,6 @@ Password : bebas
 /patients/:patientId
 /screenings
 /screenings/history
-/quiz
-/quiz/results/:token
 /admin/audit-logs
 ```
 
@@ -363,13 +348,6 @@ GET    /api/patients/{id}/screenings/
 ```txt
 POST /api/screenings/
 GET  /api/screenings/history/
-```
-
-### Quiz
-
-```txt
-POST /api/quiz/submit/
-GET  /api/quiz/results/{token}/
 ```
 
 ### Admin
@@ -412,7 +390,6 @@ Contoh:
 ```txt
 PatientDto        → Patient
 ScreeningDto      → ScreeningResult
-QuizResultDto     → QuizResult
 AdminStatsDto     → AdminStats
 AuditLogDto       → AuditLog
 ```
@@ -441,7 +418,6 @@ Ini dibutuhkan agar React Router tidak 404 ketika refresh route seperti:
 ```txt
 /patients/1
 /admin/audit-logs
-/quiz/results/token
 ```
 
 ### Vercel Settings
@@ -461,7 +437,6 @@ VITE_API_BASE_URL=https://your-backend-url.com
 VITE_MOCK_AUTH=false
 VITE_MOCK_PATIENTS=false
 VITE_MOCK_SCREENINGS=false
-VITE_MOCK_QUIZ=false
 VITE_MOCK_ADMIN=false
 ```
 
@@ -535,11 +510,6 @@ SCREENINGS
 ✓ Submit screening berjalan
 ✓ Payload snake_case benar
 ✓ Screening history muncul
-
-QUIZ
-✓ Submit public quiz berjalan
-✓ Redirect ke result page
-✓ Result token bisa dibuka ulang
 
 ADMIN
 ✓ Admin stats muncul

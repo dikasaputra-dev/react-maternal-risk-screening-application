@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { createClinicalAction } from "@/api/clinical-actions.api";
 import { env } from "@/config/env";
+import { dashboardQueryKeys } from "@/features/dashboard/constants/dashboard-query-keys";
 import { patientQueryKeys } from "@/features/patients/constants/patient-query-keys";
 
 import { createClinicalActionMock } from "../api/clinical-actions-mock-api";
@@ -36,6 +37,14 @@ export function useCreateClinicalAction() {
 
         queryClient.invalidateQueries({
           queryKey: patientQueryKeys.detail(variables.patientId),
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: patientQueryKeys.lists(),
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: dashboardQueryKeys.all,
         }),
       ]);
     },

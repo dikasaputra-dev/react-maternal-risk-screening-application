@@ -16,9 +16,9 @@ import {
 } from "@/features/screenings/constants/screening-options";
 import { calculateRisk } from "@/features/screenings/utils/risk-calculator";
 import { ScreeningRiskBadge } from "@/features/screenings/components/screening-risk-badge";
-import { useToast } from "@/components/ui/toast-context";
 import { useSubmitScreening } from "@/features/screenings/hooks/use-screening-mutations";
 import { getErrorMessage } from "@/lib/error";
+import { useToast } from "@/components/ui/use-toast";
 
 const initialForm: ScreeningFormValues = {
   patientId: "",
