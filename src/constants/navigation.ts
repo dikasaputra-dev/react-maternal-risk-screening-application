@@ -24,8 +24,4 @@ export const dashboardNavigation: NavigationItem[] = [
     allowedRoles: ["admin"],
     requiredPermission: "view_audit_logs",
   },
-  {
-    label: "Public Quiz",
-    href: "/quiz",
-  },
 ];

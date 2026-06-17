@@ -6,7 +6,6 @@ interface ImportMetaEnv {
   readonly VITE_MOCK_AUTH?: string;
   readonly VITE_MOCK_PATIENTS?: string;
   readonly VITE_MOCK_SCREENINGS?: string;
-  readonly VITE_MOCK_QUIZ?: string;
   readonly VITE_MOCK_ADMIN?: string;
 }
 

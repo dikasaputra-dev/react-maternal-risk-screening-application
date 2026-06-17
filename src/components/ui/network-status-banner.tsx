@@ -12,7 +12,7 @@ export function NetworkStatusBanner() {
       role="status"
       aria-live="polite"
       data-print-hidden="true"
-      className="fixed bottom-4 left-1/2 z-[250] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2"
+      className="fixed bottom-4 left-1/2 z-250 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2"
     >
       <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 shadow-xl">
         <div className="flex items-start gap-3">
