@@ -12,11 +12,16 @@ import {
   isAccessTokenExpired,
   shouldRefreshAccessToken,
 } from "@/features/auth/utils/auth-storage";
+import { normalizeApiError } from "@/lib/api-error";
 
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || undefined,
 
   timeout: authSecurityConfig.requestTimeoutMs,
+
+  transitional: {
+    clarifyTimeoutError: true,
+  },
 
   headers: {
     "Content-Type": "application/json",
@@ -57,12 +62,11 @@ apiClient.interceptors.request.use(
         accessToken = refreshedSession.accessToken;
       } catch (error) {
         /*
-         * Ketika token lama masih valid,
-         * request dapat dilanjutkan. Apabila
-         * sudah expired, request dihentikan.
+         * Token lama masih boleh digunakan
+         * selama belum benar-benar expired.
          */
         if (isAccessTokenExpired(session)) {
-          return Promise.reject(error);
+          return Promise.reject(normalizeApiError(error));
         }
       }
     }
@@ -71,7 +75,8 @@ apiClient.interceptors.request.use(
 
     return config;
   },
-  (error) => Promise.reject(error),
+
+  (error: unknown) => Promise.reject(normalizeApiError(error)),
 );
 
 apiClient.interceptors.response.use(
@@ -79,7 +84,7 @@ apiClient.interceptors.response.use(
 
   async (error: unknown) => {
     if (!isAxiosError(error)) {
-      return Promise.reject(error);
+      return Promise.reject(normalizeApiError(error));
     }
 
     const status = error.response?.status;
@@ -93,27 +98,27 @@ apiClient.interceptors.response.use(
         method: originalRequest?.method ?? null,
       });
 
-      return Promise.reject(error);
+      return Promise.reject(normalizeApiError(error));
     }
 
     if (status !== 401 || !originalRequest || originalRequest.skipAuthRefresh) {
-      return Promise.reject(error);
+      return Promise.reject(normalizeApiError(error));
     }
 
     const currentSession = getAuthSession();
 
     /*
-     * Anonymous request yang mendapat 401
-     * tidak perlu membuat event logout.
+     * Request publik yang menerima 401
+     * tidak memicu logout session.
      */
     if (!currentSession) {
-      return Promise.reject(error);
+      return Promise.reject(normalizeApiError(error));
     }
 
     if (originalRequest._retry) {
       expireAuthSession("unauthorized");
 
-      return Promise.reject(error);
+      return Promise.reject(normalizeApiError(error));
     }
 
     originalRequest._retry = true;
@@ -124,14 +129,14 @@ apiClient.interceptors.response.use(
       });
 
       if (!refreshedSession) {
-        return Promise.reject(new AuthSessionExpiredError());
+        throw new AuthSessionExpiredError();
       }
 
       originalRequest.headers.Authorization = `Bearer ${refreshedSession.accessToken}`;
 
-      return apiClient.request(originalRequest);
+      return await apiClient.request(originalRequest);
     } catch (refreshError) {
-      return Promise.reject(refreshError);
+      return Promise.reject(normalizeApiError(refreshError));
     }
   },
 );
