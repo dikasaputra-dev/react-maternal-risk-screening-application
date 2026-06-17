@@ -54,49 +54,41 @@ export const appRouter = createBrowserRouter([
 
           {
             path: "/patients/:patientId",
-
             element: <PatientWorkflowLayout />,
 
             children: [
               {
                 index: true,
-
                 element: <PatientJourneyPage />,
               },
 
               {
                 path: "screening",
-
                 element: <InitialScreeningPage />,
               },
 
               {
                 path: "monitoring",
-
                 element: <LaborMonitoringPage />,
               },
 
               {
                 path: "actions",
-
                 element: <ClinicalActionsPage />,
               },
 
               {
                 path: "delivery-outcome",
-
                 element: <DeliveryOutcomePage />,
               },
 
               {
                 path: "newborn-outcome",
-
                 element: <NewbornOutcomePage />,
               },
 
               {
                 path: "history",
-
                 element: <PatientRecordHistoryPage />,
               },
             ],
