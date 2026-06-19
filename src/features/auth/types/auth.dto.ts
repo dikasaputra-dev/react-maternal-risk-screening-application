@@ -1,36 +1,79 @@
-import type { Permission, UserRole } from "@/features/auth/types/auth.type";
+import type { AuthRole } from "./auth.type";
 
-export type RoleDto =
-  | UserRole
+export type AuthRoleDto =
+  | AuthRole
   | {
-      key?: UserRole;
+      key: AuthRole;
       name?: string;
-      permissions?: {
-        key: Permission;
-        name?: string;
-        group?: string;
-      }[];
+    };
+
+export type AuthPermissionDto =
+  | string
+  | {
+      key: string;
+      name?: string;
     };
 
 export type AuthUserDto = {
-  id?: string;
-  username?: string;
-  name?: string;
-  email?: string;
-  role?: RoleDto;
-  permissions?: Permission[];
+  id: string;
+
+  name: string;
+
+  nim?: string | null;
+  email?: string | null;
+
+  role: AuthRoleDto;
+
+  permissions?: AuthPermissionDto[] | null;
+};
+
+export type UserDto = AuthUserDto;
+
+export type NurseLoginRequestDto = {
+  login_as: "nurse";
+  nim: string;
+  password: string;
+};
+
+export type AdminLoginRequestDto = {
+  login_as: "admin";
+  email: string;
+  password: string;
+};
+
+export type LoginRequestDto = NurseLoginRequestDto | AdminLoginRequestDto;
+
+export type LoginResponseDataDto = {
+  user: AuthUserDto;
+
+  access_token: string;
+  refresh_token: string;
+
+  token_type?: string;
+
+  expires_in?: number | null;
+
+  refresh_expires_in?: number | null;
 };
 
 export type LoginResponseDto = {
-  access?: string;
-  refresh?: string;
-  access_token?: string;
-  refresh_token?: string;
-  user?: AuthUserDto;
-  id?: string;
-  username?: string;
-  name?: string;
-  email?: string;
-  role?: RoleDto;
-  permissions?: Permission[];
+  success: boolean;
+
+  message?: string;
+
+  data: LoginResponseDataDto;
+};
+
+export type MeResponseDataDto =
+  | AuthUserDto
+  | {
+      user: AuthUserDto;
+    };
+
+export type MeResponseDto = {
+  success: boolean;
+
+  message?: string;
+
+  data: MeResponseDataDto;
 };

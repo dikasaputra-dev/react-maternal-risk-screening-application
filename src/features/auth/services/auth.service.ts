@@ -1,123 +1,256 @@
-import { loginApi } from "@/api/auth.api";
-import { env } from "@/config/env";
+import { getMeApi, loginApi } from "@/api/auth.api";
+import { ApiError } from "@/types/api-error.type";
 
+import {
+  mapLoginResponseDtoToLoginResult,
+  mapMeResponseDtoToAuthUser,
+} from "../mapper/auth.mapper";
+import type { LoginRequestDto, LoginResponseDto } from "../types/auth.dto";
 import type {
-  AuthSession,
+  AuthUser,
   LoginFormValues,
-  Permission,
+  LoginPayload,
+  LoginResult,
 } from "../types/auth.type";
 
-const adminPermissions: Permission[] = [
-  "view_dashboard",
+const USE_AUTH_MOCK = import.meta.env.VITE_USE_AUTH_MOCK === "true";
 
-  "view_patients",
-  "create_patient",
-  "update_patient",
-  "delete_patient",
+const MOCK_DELAY_MS = 500;
 
-  "view_initial_screening",
-  "create_initial_screening",
-  "update_initial_screening",
-  "delete_initial_screening",
+const MOCK_NURSE = {
+  nim: "10122001",
+  password: "password",
+};
 
-  "view_labor_monitoring",
-  "create_labor_monitoring",
-  "update_labor_monitoring",
-  "delete_labor_monitoring",
+const MOCK_ADMIN = {
+  email: "admin@maternitycare.id",
+  password: "password",
+};
 
-  "view_clinical_actions",
-  "create_clinical_action",
-  "update_clinical_action",
-  "delete_clinical_action",
-
-  "view_delivery_outcome",
-  "create_delivery_outcome",
-  "update_delivery_outcome",
-  "delete_delivery_outcome",
-
-  "view_newborn_outcome",
-  "create_newborn_outcome",
-  "update_newborn_outcome",
-  "delete_newborn_outcome",
-
-  "view_audit_logs",
-  "view_admin_stats",
-
-  "view_screenings",
-  "create_screening",
-  "view_screening_history",
-];
-
-const nursePermissions: Permission[] = [
-  "view_dashboard",
-
-  "view_patients",
-  "create_patient",
-
-  "view_initial_screening",
-  "create_initial_screening",
-
-  "view_labor_monitoring",
-  "create_labor_monitoring",
-
-  "view_clinical_actions",
-  "create_clinical_action",
-
-  "view_delivery_outcome",
-  "create_delivery_outcome",
-
-  "view_newborn_outcome",
-  "create_newborn_outcome",
-
-  "view_screenings",
-  "create_screening",
-  "view_screening_history",
-];
-
-function delay(milliseconds = 600) {
+function delay(milliseconds: number) {
   return new Promise<void>((resolve) => {
     window.setTimeout(resolve, milliseconds);
   });
 }
 
-export async function loginService(
-  values: LoginFormValues,
-): Promise<AuthSession> {
-  if (!env.mock.auth) {
-    return loginApi(values);
-  }
+export function buildLoginPayload(values: LoginFormValues): LoginPayload {
+  const identifier = values.identifier.trim();
 
-  await delay();
-
-  if (!values.email.trim() || !values.password) {
-    throw new Error("Email dan password wajib diisi.");
-  }
-
-  const normalizedEmail = values.email.trim().toLowerCase();
-
-  if (normalizedEmail === "admin@mail.com") {
+  if (values.loginAs === "nurse") {
     return {
-      accessToken: "dummy-admin-access-token",
-      refreshToken: "dummy-admin-refresh-token",
-      user: {
-        id: "admin-1",
-        username: "Admin Maternity",
-        email: normalizedEmail,
-        role: "admin",
-        permissions: adminPermissions,
-      },
+      loginAs: "nurse",
+      nim: identifier,
+      password: values.password,
     };
   }
 
   return {
-    accessToken: "dummy-nurse-access-token",
-    refreshToken: "dummy-nurse-refresh-token",
-    user: {
-      id: "nurse-1",
-      username: "Ns. Rini",
-      email: normalizedEmail,
-      role: "nurse",
-      permissions: nursePermissions,
+    loginAs: "admin",
+    email: identifier.toLowerCase(),
+    password: values.password,
+  };
+}
+
+function mapLoginPayloadToDto(payload: LoginPayload): LoginRequestDto {
+  if (payload.loginAs === "nurse") {
+    return {
+      login_as: "nurse",
+      nim: payload.nim,
+      password: payload.password,
+    };
+  }
+
+  return {
+    login_as: "admin",
+    email: payload.email,
+    password: payload.password,
+  };
+}
+
+function createMockNurseResponse(): LoginResponseDto {
+  return {
+    success: true,
+
+    message: "Login nurse berhasil.",
+
+    data: {
+      user: {
+        id: "nurse-1",
+
+        name: "Rina Nuraini",
+
+        nim: MOCK_NURSE.nim,
+
+        email: "rina.nuraini@example.com",
+
+        role: "nurse",
+
+        permissions: [
+          "view_dashboard",
+
+          "view_patients",
+          "create_patients",
+
+          "view_screenings",
+          "create_screenings",
+
+          "view_own_history",
+
+          "view_reports",
+          "print_reports",
+
+          "view_profile",
+          "change_password",
+        ],
+      },
+
+      access_token: "mock-nurse-access-token",
+
+      refresh_token: "mock-nurse-refresh-token",
+
+      token_type: "Bearer",
+
+      expires_in: 3600,
+
+      refresh_expires_in: 604800,
     },
   };
 }
+
+function createMockAdminResponse(): LoginResponseDto {
+  return {
+    success: true,
+
+    message: "Login admin berhasil.",
+
+    data: {
+      user: {
+        id: "admin-1",
+
+        name: "Administrator",
+
+        nim: null,
+
+        email: MOCK_ADMIN.email,
+
+        role: "admin",
+
+        permissions: [
+          "view_dashboard",
+
+          "view_patients",
+          "create_patients",
+          "update_patients",
+          "delete_patients",
+
+          "view_screenings",
+          "create_screenings",
+
+          "view_history",
+
+          "view_reports",
+          "print_reports",
+          "export_reports",
+
+          "view_students",
+          "create_students",
+          "update_students",
+          "deactivate_students",
+          "reset_student_password",
+
+          "view_profile",
+          "change_password",
+        ],
+      },
+
+      access_token: "mock-admin-access-token",
+
+      refresh_token: "mock-admin-refresh-token",
+
+      token_type: "Bearer",
+
+      expires_in: 3600,
+
+      refresh_expires_in: 604800,
+    },
+  };
+}
+
+async function mockLogin(payload: LoginRequestDto): Promise<LoginResponseDto> {
+  await delay(MOCK_DELAY_MS);
+
+  if (payload.login_as === "nurse") {
+    const credentialsValid =
+      payload.nim === MOCK_NURSE.nim &&
+      payload.password === MOCK_NURSE.password;
+
+    if (!credentialsValid) {
+      throw new ApiError({
+        kind: "validation",
+
+        status: 422,
+
+        code: "INVALID_NURSE_CREDENTIALS",
+
+        message: "NIM atau password tidak sesuai.",
+
+        fieldErrors: {
+          nim: ["Periksa kembali NIM dan password."],
+        },
+
+        retryable: false,
+      });
+    }
+
+    return createMockNurseResponse();
+  }
+
+  const credentialsValid =
+    payload.email.toLowerCase() === MOCK_ADMIN.email &&
+    payload.password === MOCK_ADMIN.password;
+
+  if (!credentialsValid) {
+    throw new ApiError({
+      kind: "validation",
+
+      status: 422,
+
+      code: "INVALID_ADMIN_CREDENTIALS",
+
+      message: "Email atau password tidak sesuai.",
+
+      fieldErrors: {
+        email: ["Periksa kembali email dan password."],
+      },
+
+      retryable: false,
+    });
+  }
+
+  return createMockAdminResponse();
+}
+
+export async function loginUser(values: LoginFormValues): Promise<LoginResult> {
+  const payload = buildLoginPayload(values);
+
+  const requestDto = mapLoginPayloadToDto(payload);
+
+  const responseDto = USE_AUTH_MOCK
+    ? await mockLogin(requestDto)
+    : await loginApi(requestDto);
+
+  return mapLoginResponseDtoToLoginResult(responseDto);
+}
+
+export async function getCurrentAuthUser(): Promise<AuthUser> {
+  const response = await getMeApi();
+
+  return mapMeResponseDtoToAuthUser(response);
+}
+
+/*
+ * Compatibility aliases.
+ */
+export const loginService = loginUser;
+
+export const fetchCurrentUser = getCurrentAuthUser;

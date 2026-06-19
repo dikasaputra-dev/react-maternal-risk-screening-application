@@ -1,38 +1,36 @@
-import { apiClient } from "@/api/client";
-import {
-  mapAuthUserDtoToAuthUser,
-  mapLoginResponseToSession,
-} from "@/features/auth/mapper/auth.mapper";
+import { apiClient } from "./client";
+
 import type {
-  AuthUserDto,
+  LoginRequestDto,
   LoginResponseDto,
+  MeResponseDto,
 } from "@/features/auth/types/auth.dto";
 
-import type {
-  AuthSession,
-  AuthUser,
-  LoginFormValues,
-} from "@/features/auth/types/auth.type";
-import { unwrapApiData } from "@/lib/api-response";
+export async function loginApi(
+  payload: LoginRequestDto,
+): Promise<LoginResponseDto> {
+  const response = await apiClient.post<LoginResponseDto>(
+    "/api/auth/login",
+    payload,
+    {
+      skipAuthRefresh: true,
+    },
+  );
 
-export async function loginApi(values: LoginFormValues): Promise<AuthSession> {
-  const response = await apiClient.post("/api/auth/login/", values);
-
-  const dto = unwrapApiData<LoginResponseDto>(response.data);
-
-  return mapLoginResponseToSession(dto);
+  return response.data;
 }
 
-export async function getMeApi(): Promise<AuthUser> {
-  const response = await apiClient.get("/api/me/");
+export async function getMeApi(): Promise<MeResponseDto> {
+  const response = await apiClient.get<MeResponseDto>("/api/auth/me");
 
-  const dto = unwrapApiData<AuthUserDto>(response.data);
-
-  return mapAuthUserDtoToAuthUser(dto);
+  return response.data;
 }
 
-export async function logoutApi(refreshToken: string) {
-  return apiClient.post("/api/auth/logout/", {
-    refresh: refreshToken,
-  });
-}
+/*
+ * Compatibility aliases.
+ */
+export const login = loginApi;
+
+export const getMe = getMeApi;
+
+export const getCurrentUser = getMeApi;

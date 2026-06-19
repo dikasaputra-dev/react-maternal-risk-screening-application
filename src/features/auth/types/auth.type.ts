@@ -1,58 +1,60 @@
-export type UserRole = "nurse" | "admin";
+export type AuthRole = "nurse" | "admin";
 
-export type Permission =
-  | "view_dashboard"
-  | "view_patients"
-  | "create_patient"
-  | "update_patient"
-  | "delete_patient"
-  | "view_initial_screening"
-  | "create_initial_screening"
-  | "update_initial_screening"
-  | "delete_initial_screening"
-  | "view_labor_monitoring"
-  | "create_labor_monitoring"
-  | "update_labor_monitoring"
-  | "delete_labor_monitoring"
-  | "view_clinical_actions"
-  | "create_clinical_action"
-  | "update_clinical_action"
-  | "delete_clinical_action"
-  | "view_delivery_outcome"
-  | "create_delivery_outcome"
-  | "update_delivery_outcome"
-  | "delete_delivery_outcome"
-  | "view_newborn_outcome"
-  | "create_newborn_outcome"
-  | "update_newborn_outcome"
-  | "delete_newborn_outcome"
-  | "view_audit_logs"
-  | "view_admin_stats"
-  /**
-   * Legacy permissions.
-   *
-   * Dipertahankan sementara sampai seluruh fitur screening lama
-   * selesai dimigrasikan ke patient-centric workflow.
-   */
-  | "view_screenings"
-  | "create_screening"
-  | "view_screening_history";
+export type UserRole = AuthRole;
+
+export type LoginAccountType = "nurse" | "admin";
+
+export type AuthPermission = string;
+
+export type Permission = AuthPermission;
 
 export type AuthUser = {
   id: string;
-  username: string;
-  email: string;
-  role: UserRole;
-  permissions: Permission[];
+  name: string;
+
+  nim: string | null;
+  email: string | null;
+
+  role: AuthRole;
+  permissions: AuthPermission[];
 };
 
+export type User = AuthUser;
+
 export type LoginFormValues = {
+  loginAs: LoginAccountType;
+  identifier: string;
+  password: string;
+};
+
+export type NurseLoginPayload = {
+  loginAs: "nurse";
+  nim: string;
+  password: string;
+};
+
+export type AdminLoginPayload = {
+  loginAs: "admin";
   email: string;
   password: string;
 };
 
-export type AuthSession = {
+export type LoginPayload = NurseLoginPayload | AdminLoginPayload;
+
+export type LoginCredentials = LoginFormValues;
+
+export type AuthTokens = {
   accessToken: string;
   refreshToken: string;
+
+  tokenType: string;
+
+  expiresInSeconds: number | null;
+  refreshExpiresInSeconds: number | null;
+};
+
+export type LoginResult = {
   user: AuthUser;
+  tokens: AuthTokens;
+  message: string;
 };
