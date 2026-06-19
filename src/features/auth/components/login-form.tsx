@@ -1,86 +1,239 @@
+import { useForm } from "react-hook-form";
+import { useNavigate, useSearchParams } from "react-router-dom";
+
 import { Button } from "@/components/ui/button";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
 import { Input } from "@/components/ui/input";
-import { loginService } from "@/features/auth/services/auth.service";
-import type { LoginFormValues } from "@/features/auth/types/auth.type";
-import { saveAuthSession } from "@/features/auth/utils/auth-storage";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useToast } from "@/components/ui/use-toast";
+import { useApiFormErrors } from "@/features/api-errors/hooks/use-api-form-errors";
+
+import { useLogin } from "../hooks/use-login";
+import type { LoginAccountType, LoginFormValues } from "../types/auth.type";
+import { getSafeReturnTo } from "../utils/auth-redirect";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const NIM_PATTERN = /^\d{6,20}$/;
 
 export function LoginForm() {
   const navigate = useNavigate();
 
-  const [form, setForm] = useState<LoginFormValues>({
-    email: "",
-    password: "",
+  const [searchParams] = useSearchParams();
+
+  const { showToast } = useToast();
+
+  const loginMutation = useLogin();
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+
+    formState: { errors },
+  } = useForm<LoginFormValues>({
+    mode: "onSubmit",
+
+    defaultValues: {
+      loginAs: "nurse",
+      identifier: "",
+      password: "",
+    },
   });
 
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const {
+    formErrors,
 
-  const handleChange = (field: keyof LoginFormValues, value: string) => {
-    setForm((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
+    applyError,
+    getFieldError,
 
-    setError("");
+    clearAllErrors,
+    clearFieldError,
+  } = useApiFormErrors<"identifier" | "password">();
+
+  const loginAs = watch("loginAs");
+
+  const identifierLabel = loginAs === "nurse" ? "NIM" : "Email";
+
+  const identifierPlaceholder =
+    loginAs === "nurse" ? "Masukkan NIM" : "Masukkan email admin";
+
+  const handleAccountTypeChange = (nextLoginAs: LoginAccountType) => {
+    if (nextLoginAs === loginAs) {
+      return;
+    }
+
+    clearAllErrors();
+
+    reset({
+      loginAs: nextLoginAs,
+
+      identifier: "",
+      password: "",
+    });
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const validateIdentifier = (value: string) => {
+    const normalizedValue = value.trim();
+
+    if (!normalizedValue) {
+      return `${identifierLabel} wajib diisi.`;
+    }
+
+    if (loginAs === "nurse" && !NIM_PATTERN.test(normalizedValue)) {
+      return "NIM harus berupa 6–20 digit angka.";
+    }
+
+    if (loginAs === "admin" && !EMAIL_PATTERN.test(normalizedValue)) {
+      return "Format email tidak valid.";
+    }
+
+    return true;
+  };
+
+  const handleLogin = async (values: LoginFormValues) => {
+    clearAllErrors();
 
     try {
-      setLoading(true);
+      const result = await loginMutation.mutateAsync(values);
 
-      const session = await loginService(form);
+      showToast({
+        type: "success",
 
-      saveAuthSession(session);
+        title: "Login berhasil",
 
-      navigate("/dashboard", { replace: true });
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Login gagal. Silakan coba lagi.",
-      );
-    } finally {
-      setLoading(false);
+        description: `Selamat datang, ${result.user.name}.`,
+      });
+
+      const returnTo = getSafeReturnTo(searchParams.get("returnTo"));
+
+      navigate(returnTo, {
+        replace: true,
+      });
+    } catch (error) {
+      applyError(error, {
+        nim: "identifier",
+        email: "identifier",
+        identifier: "identifier",
+        password: "password",
+      });
     }
   };
 
+  const identifierError =
+    errors.identifier?.message ?? getFieldError("identifier");
+
+  const passwordError = errors.password?.message ?? getFieldError("password");
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      {error && (
-        <div className="rounded-xl bg-red-50 p-3 text-sm text-red-700">
-          {error}
-        </div>
-      )}
+    <form onSubmit={handleSubmit(handleLogin)} className="space-y-5" noValidate>
+      <input type="hidden" {...register("loginAs")} />
 
-      <Input
-        id="email"
-        label="Email"
-        type="email"
-        placeholder="contoh: nurse@mail.com"
-        value={form.email}
-        onChange={(event) => handleChange("email", event.target.value)}
-      />
+      <div
+        role="group"
+        aria-label="Pilih jenis akun"
+        className="grid grid-cols-2 rounded-xl bg-slate-100 p-1"
+      >
+        <button
+          type="button"
+          aria-pressed={loginAs === "nurse"}
+          onClick={() => handleAccountTypeChange("nurse")}
+          className={[
+            "h-10 rounded-lg px-3 text-sm font-semibold transition",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+            loginAs === "nurse"
+              ? "bg-white text-blue-700 shadow-sm"
+              : "text-slate-500 hover:text-slate-900",
+          ].join(" ")}
+        >
+          Nurse
+        </button>
 
-      <Input
-        id="password"
-        label="Password"
-        type="password"
-        placeholder="Masukkan password"
-        value={form.password}
-        onChange={(event) => handleChange("password", event.target.value)}
-      />
+        <button
+          type="button"
+          aria-pressed={loginAs === "admin"}
+          onClick={() => handleAccountTypeChange("admin")}
+          className={[
+            "h-10 rounded-lg px-3 text-sm font-semibold transition",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+            loginAs === "admin"
+              ? "bg-white text-blue-700 shadow-sm"
+              : "text-slate-500 hover:text-slate-900",
+          ].join(" ")}
+        >
+          Admin
+        </button>
+      </div>
 
-      <Button type="submit" loading={loading} className="w-full">
-        Login
+      <div>
+        <Input
+          label={identifierLabel}
+          type={loginAs === "admin" ? "email" : "text"}
+          inputMode={loginAs === "nurse" ? "numeric" : "email"}
+          autoComplete={loginAs === "admin" ? "email" : "username"}
+          placeholder={identifierPlaceholder}
+          aria-invalid={Boolean(identifierError)}
+          {...register("identifier", {
+            validate: validateIdentifier,
+
+            onChange: () => {
+              clearFieldError("identifier");
+            },
+          })}
+        />
+
+        {identifierError && (
+          <p role="alert" className="mt-1.5 text-sm text-red-600">
+            {identifierError}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <Input
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          placeholder="Masukkan password"
+          aria-invalid={Boolean(passwordError)}
+          {...register("password", {
+            required: "Password wajib diisi.",
+
+            minLength: {
+              value: 6,
+
+              message: "Password minimal 6 karakter.",
+            },
+
+            onChange: () => {
+              clearFieldError("password");
+            },
+          })}
+        />
+
+        {passwordError && (
+          <p role="alert" className="mt-1.5 text-sm text-red-600">
+            {passwordError}
+          </p>
+        )}
+      </div>
+
+      <FormErrorSummary messages={formErrors} title="Login gagal" />
+
+      <Button
+        type="submit"
+        className="w-full"
+        disabled={loginMutation.isPending}
+      >
+        {loginMutation.isPending
+          ? "Memproses..."
+          : `Login sebagai ${loginAs === "nurse" ? "Nurse" : "Admin"}`}
       </Button>
 
-      <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
-        <p className="font-medium text-slate-800">Dummy account:</p>
-        <p>Admin: admin@mail.com / bebas</p>
-        <p>Nurse: nurse@mail.com / bebas</p>
-      </div>
+      <p className="text-center text-xs leading-5 text-slate-500">
+        Gunakan akun yang telah terdaftar. Jangan membagikan password kepada
+        pengguna lain.
+      </p>
     </form>
   );
 }
